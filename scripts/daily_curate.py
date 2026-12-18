@@ -19,13 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Asia/Shanghai")
 TODAY = dt.datetime.now(TZ).strftime("%Y-%m-%d")
 BATCH_COUNT = int(os.getenv("CURATE_COUNT", "12"))
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODELS = [
     MODEL,
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-4-hydrogen",
 ]
+USE_SEARCH = os.getenv("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
 
 VALID_CATEGORIES = [
     "motion-components",
@@ -260,12 +260,69 @@ def rebuild_index(catalog: dict) -> None:
     (ROOT / "index.md").write_text(index_md, encoding="utf-8")
 
 
+JSON_FORMAT_EXAMPLE = """{
+  "summary": "本批收录的一句话中文总结",
+  "rejectedExamples": ["被淘汰的低质量/概念稿反例1", "反例2"],
+  "entries": [
+    {
+      "category": "仅限 motion-components|micro-interactions|navigation|layout|data-display|forms-inputs|feedback-states|design-systems",
+      "slug": "kebab-case-unique-id",
+      "title": "中文标题 (English Title)",
+      "sourceProduct": "真实产品或设计系统名（如 Linear / Stripe / Vercel / Figma Community · Untitled UI / Motion）",
+      "sourceUrl": "https://真实官方或社区地址",
+      "tags": ["标签1", "标签2", "标签3"],
+      "highlight": "一句话设计亮点",
+      "bestFor": "最适用场景",
+      "avoidWhen": "不适合/禁用场景",
+      "structure": "布局结构拆解",
+      "hierarchy": "视觉层级节奏",
+      "whitespace": "留白与边界策略",
+      "interaction": "核心交互与动效曲线",
+      "empty": "空状态处理",
+      "loading": "加载态处理",
+      "error": "报错/禁用态处理",
+      "antiPatterns": ["反模式1", "反模式2", "反模式3"],
+      "tokens": {
+        "meta": {"source": "产品名", "theme": "light 或 dark"},
+        "colors": {
+          "bgCanvas": "#ffffff", "bgSurface": "#f8f9fa", "bgElevated": "#ffffff",
+          "textPrimary": "#111115", "textSecondary": "#52525b", "textMuted": "#71717a",
+          "borderSubtle": "rgba(0,0,0,0.08)", "borderStrong": "rgba(0,0,0,0.16)",
+          "accent": "#2563eb", "accentHover": "#1d4ed8", "danger": "#dc2626"
+        },
+        "typography": {"fontSans": "Inter, -apple-system, sans-serif", "fontMono": "ui-monospace, monospace"},
+        "spacing": {"unit": "4px", "sectionGap": "16px", "cardPadding": "16px", "elementGap": "8px"},
+        "radius": {"sm": "6px", "md": "10px", "lg": "12px"},
+        "shadow": {"subtle": "none", "popover": "0 12px 32px rgba(0,0,0,0.16)"}
+      },
+      "snippetHtml": "<!doctype html>...完整独立可运行 HTML/CSS/JS，无外部 CDN 依赖，含交互和柔和循环动效..."
+    }
+  ]
+}"""
+
+
+def extract_json(raw_text: str) -> dict:
+    text = raw_text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
 def call_gemini_with_fallback(client: genai.Client, prompt: str) -> dict:
     seen = set()
     models = [m for m in FALLBACK_MODELS if m and not (m in seen or seen.add(m))]
+    search_modes = (True, False) if USE_SEARCH else (False,)
     last_err = None
     for model_name in models:
-        for use_search in (True, False):
+        for use_search in search_modes:
             try:
                 kwargs = {
                     "model": model_name,
@@ -273,7 +330,6 @@ def call_gemini_with_fallback(client: genai.Client, prompt: str) -> dict:
                     "response_format": {
                         "type": "text",
                         "mime_type": "application/json",
-                        "schema": RESPONSE_SCHEMA,
                     },
                 }
                 if use_search:
@@ -282,11 +338,13 @@ def call_gemini_with_fallback(client: genai.Client, prompt: str) -> dict:
                 interaction = client.interactions.create(**kwargs)
                 raw_text = (interaction.output_text or "").strip()
                 if raw_text:
-                    return json.loads(raw_text)
+                    data = extract_json(raw_text)
+                    if isinstance(data, dict) and isinstance(data.get("entries"), list):
+                        return data
             except Exception as err:
                 last_err = err
                 msg = str(err)
-                print(f"Attempt failed ({model_name}, search={use_search}): {msg[:200]}", file=sys.stderr)
+                print(f"Attempt failed ({model_name}, search={use_search}): {msg[:240]}", file=sys.stderr)
                 continue
     raise RuntimeError(f"All Gemini fallback attempts failed. Last error: {last_err}")
 
@@ -337,10 +395,9 @@ def main() -> int:
 ## 收录规范全文
 {curator_rules}
 
-## 特别提醒
-1. 每条 `snippetHtml` 必须是完整的、独立的 HTML 文档（含内联 `<style>` 和 `<script>`），视觉精致克制，无外部 CDN 依赖，能在 196px 高的缩略图 iframe 里一眼看清结构；对于 `motion-components` 和 `micro-interactions`，必须自带柔和循环动画与点击交互。
-2. 所有 `sourceUrl` 必须是真实可访问的官方/社区页面地址，绝不编造虚假链接。
-3. 严格输出符合 JSON Schema 的 JSON，不要包裹多余解释文字。
+## 严格 JSON 输出格式（不要输出任何 Markdown 解释文字）
+返回一个 JSON 对象，字段严格遵循以下示例结构：
+{JSON_FORMAT_EXAMPLE}
 """
         payload = call_gemini_with_fallback(client, prompt)
         if payload.get("summary"):
@@ -348,6 +405,8 @@ def main() -> int:
         all_rejected.extend(payload.get("rejectedExamples", []))
 
         for e in payload.get("entries", []):
+            if not isinstance(e, dict):
+                continue
             cat = e.get("category")
             if cat not in VALID_CATEGORIES:
                 continue
@@ -355,32 +414,35 @@ def main() -> int:
             entry_id = f"{cat}/{slug}"
             if entry_id in existing_ids:
                 continue
+            if not e.get("title") or not e.get("snippetHtml"):
+                continue
 
+            tokens_obj = e.get("tokens") if isinstance(e.get("tokens"), dict) else {"meta": {"source": e.get("sourceProduct", ""), "theme": "dark"}, "colors": {}}
             entry_dir = ROOT / "entries" / cat / slug
             (entry_dir / "screenshots").mkdir(parents=True, exist_ok=True)
             (entry_dir / "spec.md").write_text(build_spec(e, entry_id), encoding="utf-8")
             (entry_dir / "tokens.json").write_text(
-                json.dumps(e["tokens"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                json.dumps(tokens_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
             (entry_dir / "snippet.html").write_text(e["snippetHtml"], encoding="utf-8")
 
             obj = {
                 "id": entry_id,
                 "title": e["title"],
-                "sourceProduct": e["sourceProduct"],
-                "sourceUrl": e["sourceUrl"],
+                "sourceProduct": e.get("sourceProduct", ""),
+                "sourceUrl": e.get("sourceUrl", ""),
                 "category": cat,
                 "tags": e.get("tags", [])[:5],
                 "collectedAt": TODAY,
-                "highlight": e["highlight"],
-                "bestFor": e["bestFor"],
-                "avoidWhen": e["avoidWhen"],
+                "highlight": e.get("highlight", ""),
+                "bestFor": e.get("bestFor", ""),
+                "avoidWhen": e.get("avoidWhen", ""),
                 "antiPatterns": e.get("antiPatterns", []),
                 "screenshot": None,
                 "specPath": f"entries/{cat}/{slug}/spec.md",
                 "tokensPath": f"entries/{cat}/{slug}/tokens.json",
                 "snippetPath": f"entries/{cat}/{slug}/snippet.html",
-                "tokens": e["tokens"],
+                "tokens": tokens_obj,
             }
             catalog["entries"].insert(0, obj)
             existing_ids.add(entry_id)
