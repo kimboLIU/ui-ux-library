@@ -19,7 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Asia/Shanghai")
 TODAY = dt.datetime.now(TZ).strftime("%Y-%m-%d")
 BATCH_COUNT = int(os.getenv("CURATE_COUNT", "12"))
-MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODELS = [
+    MODEL,
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+]
 
 VALID_CATEGORIES = [
     "motion-components",
@@ -44,7 +50,7 @@ RESPONSE_SCHEMA = {
         },
         "entries": {
             "type": "array",
-            "minItems": 10,
+            "minItems": 2,
             "maxItems": 20,
             "items": {
                 "type": "object",
@@ -254,7 +260,40 @@ def rebuild_index(catalog: dict) -> None:
     (ROOT / "index.md").write_text(index_md, encoding="utf-8")
 
 
+def call_gemini_with_fallback(client: genai.Client, prompt: str) -> dict:
+    seen = set()
+    models = [m for m in FALLBACK_MODELS if m and not (m in seen or seen.add(m))]
+    last_err = None
+    for model_name in models:
+        for use_search in (True, False):
+            try:
+                kwargs = {
+                    "model": model_name,
+                    "input": prompt,
+                    "response_format": {
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": RESPONSE_SCHEMA,
+                    },
+                }
+                if use_search:
+                    kwargs["tools"] = [{"type": "google_search"}]
+                print(f"Trying {model_name} (google_search={use_search})...")
+                interaction = client.interactions.create(**kwargs)
+                raw_text = (interaction.output_text or "").strip()
+                if raw_text:
+                    return json.loads(raw_text)
+            except Exception as err:
+                last_err = err
+                msg = str(err)
+                print(f"Attempt failed ({model_name}, search={use_search}): {msg[:200]}", file=sys.stderr)
+                continue
+    raise RuntimeError(f"All Gemini fallback attempts failed. Last error: {last_err}")
+
+
 def main() -> int:
+    import time
+
     if not os.getenv("GEMINI_API_KEY"):
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
@@ -272,7 +311,19 @@ def main() -> int:
     target_count = max(10, min(20, BATCH_COUNT))
     focus_topic = os.getenv("CURATE_TOPIC", "").strip()
 
-    prompt = f"""你是 UI/UX 与前端动效每日收录官。请严格遵循以下规范，使用 Google Search 检索真实线上优秀产品、设计系统、Figma Community 官方/高赞套件与高质量前端动效库，为今天（{TODAY}）产出 **{target_count} 条**全新、不重复的高水准收录条目。
+    client = genai.Client()
+    added = []
+    all_rejected = []
+    summaries = []
+
+    # Chunk into small batches of 4 to stay well within free-tier TPM & output limits
+    chunk_size = 4
+    remaining = target_count
+    batch_idx = 0
+    while remaining > 0:
+        batch_idx += 1
+        n = min(chunk_size, remaining)
+        prompt = f"""你是 UI/UX 与前端动效每日收录官。请严格遵循以下规范，从真实线上优秀产品、设计系统、Figma Community 官方/高赞套件与高质量前端动效库中，为今天（{TODAY}，第 {batch_idx} 小批）产出 **{n} 条**全新、不重复的高水准收录条目。
 
 ## 当前库内已有条目（严禁重复相同 id 或高度雷同的同产品同组件）
 已有 ID 列表（共 {len(existing_ids)} 条）：
@@ -281,7 +332,7 @@ def main() -> int:
 当前各分类数量（请优先补齐数量最少的分类）：
 {json.dumps(counts, ensure_ascii=False)}
 
-今日指定聚焦主题（留空则全分类均衡）：{focus_topic or '无，按最薄弱分类均衡分配，确保包含至少 3 条 motion-components 或 micro-interactions'}
+今日指定聚焦主题（留空则全分类均衡）：{focus_topic or '无，按最薄弱分类均衡分配，确保包含至少 1 条 motion-components 或 micro-interactions'}
 
 ## 收录规范全文
 {curator_rules}
@@ -291,67 +342,54 @@ def main() -> int:
 2. 所有 `sourceUrl` 必须是真实可访问的官方/社区页面地址，绝不编造虚假链接。
 3. 严格输出符合 JSON Schema 的 JSON，不要包裹多余解释文字。
 """
+        payload = call_gemini_with_fallback(client, prompt)
+        if payload.get("summary"):
+            summaries.append(payload["summary"])
+        all_rejected.extend(payload.get("rejectedExamples", []))
 
-    client = genai.Client()
-    print(f"Calling Gemini ({MODEL}) with Google Search grounding for {target_count} entries...")
-    interaction = client.interactions.create(
-        model=MODEL,
-        input=prompt,
-        tools=[{"type": "google_search"}],
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": RESPONSE_SCHEMA,
-        },
-    )
+        for e in payload.get("entries", []):
+            cat = e.get("category")
+            if cat not in VALID_CATEGORIES:
+                continue
+            slug = sanitize_slug(e.get("slug", ""))
+            entry_id = f"{cat}/{slug}"
+            if entry_id in existing_ids:
+                continue
 
-    raw_text = (interaction.output_text or "").strip()
-    if not raw_text:
-        print("ERROR: Empty response from Gemini.", file=sys.stderr)
-        return 1
+            entry_dir = ROOT / "entries" / cat / slug
+            (entry_dir / "screenshots").mkdir(parents=True, exist_ok=True)
+            (entry_dir / "spec.md").write_text(build_spec(e, entry_id), encoding="utf-8")
+            (entry_dir / "tokens.json").write_text(
+                json.dumps(e["tokens"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            (entry_dir / "snippet.html").write_text(e["snippetHtml"], encoding="utf-8")
 
-    payload = json.loads(raw_text)
-    new_entries = payload.get("entries", [])
-    added = []
+            obj = {
+                "id": entry_id,
+                "title": e["title"],
+                "sourceProduct": e["sourceProduct"],
+                "sourceUrl": e["sourceUrl"],
+                "category": cat,
+                "tags": e.get("tags", [])[:5],
+                "collectedAt": TODAY,
+                "highlight": e["highlight"],
+                "bestFor": e["bestFor"],
+                "avoidWhen": e["avoidWhen"],
+                "antiPatterns": e.get("antiPatterns", []),
+                "screenshot": None,
+                "specPath": f"entries/{cat}/{slug}/spec.md",
+                "tokensPath": f"entries/{cat}/{slug}/tokens.json",
+                "snippetPath": f"entries/{cat}/{slug}/snippet.html",
+                "tokens": e["tokens"],
+            }
+            catalog["entries"].insert(0, obj)
+            existing_ids.add(entry_id)
+            counts[cat] = counts.get(cat, 0) + 1
+            added.append(obj)
 
-    for e in new_entries:
-        cat = e.get("category")
-        if cat not in VALID_CATEGORIES:
-            continue
-        slug = sanitize_slug(e.get("slug", ""))
-        entry_id = f"{cat}/{slug}"
-        if entry_id in existing_ids:
-            continue
-
-        entry_dir = ROOT / "entries" / cat / slug
-        (entry_dir / "screenshots").mkdir(parents=True, exist_ok=True)
-        (entry_dir / "spec.md").write_text(build_spec(e, entry_id), encoding="utf-8")
-        (entry_dir / "tokens.json").write_text(
-            json.dumps(e["tokens"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        (entry_dir / "snippet.html").write_text(e["snippetHtml"], encoding="utf-8")
-
-        obj = {
-            "id": entry_id,
-            "title": e["title"],
-            "sourceProduct": e["sourceProduct"],
-            "sourceUrl": e["sourceUrl"],
-            "category": cat,
-            "tags": e.get("tags", [])[:5],
-            "collectedAt": TODAY,
-            "highlight": e["highlight"],
-            "bestFor": e["bestFor"],
-            "avoidWhen": e["avoidWhen"],
-            "antiPatterns": e.get("antiPatterns", []),
-            "screenshot": None,
-            "specPath": f"entries/{cat}/{slug}/spec.md",
-            "tokensPath": f"entries/{cat}/{slug}/tokens.json",
-            "snippetPath": f"entries/{cat}/{slug}/snippet.html",
-            "tokens": e["tokens"],
-        }
-        catalog["entries"].insert(0, obj)
-        existing_ids.add(entry_id)
-        added.append(obj)
+        remaining -= n
+        if remaining > 0:
+            time.sleep(5)
 
     if not added:
         print("No new unique entries were added.")
@@ -359,12 +397,13 @@ def main() -> int:
 
     catalog["updatedAt"] = TODAY
     daily_logs = catalog.setdefault("dailyLogs", [])
-    rejected = payload.get("rejectedExamples", [])
+    rejected = all_rejected[:6]
+    summary_text = " ".join(summaries[:2]) or f"云端自动收录 {len(added)} 条高水准 UI/UX 与前端动效条目。"
     log_entry = {
         "date": TODAY,
         "count": len(added),
         "rejectedCount": len(rejected),
-        "summary": payload.get("summary", f"云端自动收录 {len(added)} 条高水准 UI/UX 与前端动效条目。"),
+        "summary": summary_text,
         "logPath": f"daily/{TODAY}.md",
     }
     daily_logs = [d for d in daily_logs if d.get("date") != TODAY]
