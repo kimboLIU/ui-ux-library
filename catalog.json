@@ -1,0 +1,2025 @@
+{
+  "updatedAt": "2026-12-18",
+  "dailyTarget": "10-20",
+  "categories": [
+    {
+      "id": "motion-components",
+      "label": "动效组件",
+      "en": "Motion Components"
+    },
+    {
+      "id": "micro-interactions",
+      "label": "微交互",
+      "en": "Micro-interactions"
+    },
+    {
+      "id": "navigation",
+      "label": "导航",
+      "en": "Navigation"
+    },
+    {
+      "id": "layout",
+      "label": "布局",
+      "en": "Layout"
+    },
+    {
+      "id": "data-display",
+      "label": "数据展示",
+      "en": "Data Display"
+    },
+    {
+      "id": "forms-inputs",
+      "label": "表单与输入",
+      "en": "Forms & Inputs"
+    },
+    {
+      "id": "feedback-states",
+      "label": "反馈与状态",
+      "en": "Feedback & States"
+    },
+    {
+      "id": "design-systems",
+      "label": "配色与排版",
+      "en": "Design Systems"
+    }
+  ],
+  "dailyLogs": [
+    {
+      "date": "2026-12-18",
+      "count": 24,
+      "rejectedCount": 4,
+      "summary": "首批收录 24 条，覆盖 8 大前端分类（含 4 套 Figma Community 官方/高赞设计系统拆解）。",
+      "logPath": "daily/2026-12-18.md"
+    }
+  ],
+  "entries": [
+    {
+      "id": "motion-components/apple-floating-glass-dock",
+      "title": "毛玻璃浮动胶囊导航栏 (Floating Glass Capsule Bar)",
+      "sourceProduct": "Figma Community · Apple Design Resources",
+      "sourceUrl": "https://www.figma.com/@apple",
+      "category": "motion-components",
+      "tags": [
+        "Figma Community",
+        "毛玻璃材质",
+        "弹性按压",
+        "浮动导航"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "高透 `backdrop-filter` 叠加 1px 顶部高光描边 + 弹性选中胶囊，让导航栏轻盈悬浮于画布之上而不遮断空间感。",
+      "bestFor": "创意工具栏、画布底部操作条、移动端/iPadOS 悬浮主导航。",
+      "avoidWhen": "底层背景本身杂乱高对比文字密布且未做足够模糊压暗时（会导致图标看不清）。",
+      "antiPatterns": [
+        "毛玻璃底下背景完全透明且模糊半径小于 8px，导致文字重影糊成一团",
+        "在胶囊里硬塞 8 个以上按钮，失去精巧悬浮感",
+        "缺少 1px 半透明高光描边，导致毛玻璃与暗色背景融成一坨"
+      ],
+      "screenshot": null,
+      "specPath": "entries/motion-components/apple-floating-glass-dock/spec.md",
+      "tokensPath": "entries/motion-components/apple-floating-glass-dock/tokens.json",
+      "snippetPath": "entries/motion-components/apple-floating-glass-dock/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Figma Community · Apple",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0d111a",
+          "bgSurface": "rgba(28, 31, 42, 0.72)",
+          "bgElevated": "rgba(255, 255, 255, 0.14)",
+          "textPrimary": "#ffffff",
+          "textSecondary": "rgba(255, 255, 255, 0.68)",
+          "textMuted": "rgba(255, 255, 255, 0.45)",
+          "borderSubtle": "rgba(255, 255, 255, 0.16)",
+          "borderStrong": "rgba(255, 255, 255, 0.28)",
+          "accent": "#0a84ff",
+          "accentHover": "#409cff",
+          "danger": "#ff453a"
+        },
+        "typography": {
+          "fontSans": "-apple-system, BlinkMacSystemFont, SF Pro Text, sans-serif",
+          "fontMono": "SFMono-Regular, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "13px",
+              "lineHeight": "1.3",
+              "weight": "600",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "12.5px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "11px",
+              "lineHeight": "1.2",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "8px",
+          "cardPadding": "5px",
+          "elementGap": "4px"
+        },
+        "radius": {
+          "sm": "999px",
+          "md": "999px",
+          "lg": "999px"
+        },
+        "shadow": {
+          "subtle": "inset 0 1px 0 rgba(255,255,255,0.22)",
+          "popover": "0 16px 36px rgba(0,0,0,0.42)"
+        }
+      }
+    },
+    {
+      "id": "design-systems/material3-tonal-color-roles",
+      "title": "动态色阶角色系统 (M3 Tonal Color Roles)",
+      "sourceProduct": "Figma Community · Material 3",
+      "sourceUrl": "https://www.figma.com/@materialdesign",
+      "category": "design-systems",
+      "tags": [
+        "Figma Community",
+        "动态配色",
+        "语义色阶",
+        "无障碍对比度"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "不直接写死 hex，而是用 `Primary / Container / On-Container / Surface-1..3` 语义角色配对，换一个种子色全站自动保持 WCAG 对比度。",
+      "bestFor": "支持多品牌换肤、主题自定义或跨端统一的设计系统。",
+      "avoidWhen": "仅含极简黑白两色的超轻量单页工具（过度设计角色层会增加维护成本）。",
+      "antiPatterns": [
+        "全站所有按钮、徽章、边框都用同一个高饱和主色，缺乏轻重层次",
+        "换肤时只换背景色不配对调整文字色，导致浅底白字根本看不清",
+        "把品牌色和报错红混用，破坏语义一致性"
+      ],
+      "screenshot": null,
+      "specPath": "entries/design-systems/material3-tonal-color-roles/spec.md",
+      "tokensPath": "entries/design-systems/material3-tonal-color-roles/tokens.json",
+      "snippetPath": "entries/design-systems/material3-tonal-color-roles/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Figma Community · Material 3",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#fbf8ff",
+          "bgSurface": "#f3effa",
+          "bgElevated": "#e9e3f5",
+          "textPrimary": "#1b1b21",
+          "textSecondary": "#46464f",
+          "textMuted": "#777680",
+          "borderSubtle": "#c7c5d0",
+          "borderStrong": "#777680",
+          "accent": "#4f46e5",
+          "accentHover": "#4338ca",
+          "danger": "#ba1a1a"
+        },
+        "typography": {
+          "fontSans": "Inter, Roboto, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.45",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "11px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "16px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "8px",
+          "md": "12px",
+          "lg": "16px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "layout/polaris-admin-settings-layout",
+      "title": "后台分区设置与浮动保存条 (Admin Settings & Save Bar)",
+      "sourceProduct": "Figma Community · Shopify Polaris",
+      "sourceUrl": "https://www.figma.com/@shopify",
+      "category": "layout",
+      "tags": [
+        "Figma Community",
+        "B端设置页",
+        "脏状态保存条",
+        "分栏表单"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "左侧 1/3 放业务说明、右侧 2/3 放表单卡片；一旦发生修改顶部立刻滑出全局「未保存变更」操作条，彻底避免忘记点保存。",
+      "bestFor": "商家后台、SaaS 系统设置、权限与账单配置等长表单页面。",
+      "avoidWhen": "仅含 2–3 个即时生效开关的轻量偏好弹窗。",
+      "antiPatterns": [
+        "把保存按钮孤零零藏在滚三屏才看得到的页面最底部",
+        "长表单满屏 100% 宽度拉伸，输入框拉成 1200px 宽的细长条",
+        "用户误改一个字想恢复却没有一键「放弃更改」"
+      ],
+      "screenshot": null,
+      "specPath": "entries/layout/polaris-admin-settings-layout/spec.md",
+      "tokensPath": "entries/layout/polaris-admin-settings-layout/tokens.json",
+      "snippetPath": "entries/layout/polaris-admin-settings-layout/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Figma Community · Shopify Polaris",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#f1f1f1",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#1a1a1a",
+          "textPrimary": "#303030",
+          "textSecondary": "#616161",
+          "textMuted": "#8a8a8a",
+          "borderSubtle": "#e3e3e3",
+          "borderStrong": "#c9cccf",
+          "accent": "#1a1a1a",
+          "accentHover": "#303030",
+          "danger": "#c70a24"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.5",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "20px",
+          "cardPadding": "18px",
+          "elementGap": "12px"
+        },
+        "radius": {
+          "sm": "8px",
+          "md": "12px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 0 rgba(26,26,26,0.07)",
+          "popover": "0 8px 20px rgba(0,0,0,0.18)"
+        }
+      }
+    },
+    {
+      "id": "forms-inputs/untitled-ui-file-upload-dropzone",
+      "title": "拖拽上传与进度队列 (File Upload Dropzone)",
+      "sourceProduct": "Figma Community · Untitled UI",
+      "sourceUrl": "https://www.figma.com/@untitledui",
+      "category": "forms-inputs",
+      "tags": [
+        "Figma Community",
+        "文件上传",
+        "拖拽区",
+        "进度反馈"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "把拖拽区、格式/大小限制说明与逐项进度条收进同一视觉节奏，单文件状态（上传中/完成/报错重试）清晰互不干扰。",
+      "bestFor": "附件上传、批量导入表格/图片、资产库与工单表单。",
+      "avoidWhen": "仅需上传单张头像的极简场景（直接用头像悬浮点击替换即可）。",
+      "antiPatterns": [
+        "不写清楚支持的文件格式和大小上限，等用户传完才报错",
+        "多文件上传只给一个全屏 loading 遮罩，看不到单个文件进度",
+        "拖拽经过区域时毫无视觉高亮，用户不确定松手能否生效"
+      ],
+      "screenshot": null,
+      "specPath": "entries/forms-inputs/untitled-ui-file-upload-dropzone/spec.md",
+      "tokensPath": "entries/forms-inputs/untitled-ui-file-upload-dropzone/tokens.json",
+      "snippetPath": "entries/forms-inputs/untitled-ui-file-upload-dropzone/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Figma Community · Untitled UI",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#f9fafb",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#101828",
+          "textSecondary": "#475467",
+          "textMuted": "#667085",
+          "borderSubtle": "#eaecf0",
+          "borderStrong": "#d0d5dd",
+          "accent": "#7f56d9",
+          "accentHover": "#6941c6",
+          "danger": "#d92d20"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "16px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "8px",
+          "md": "12px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(16,24,40,0.05)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "design-systems/linear-dark-elevation-system",
+      "title": "暗色分层表面与字阶系统 (Dark Surface & Type System)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app/brand",
+      "category": "design-systems",
+      "tags": [
+        "配色系统",
+        "暗色分层",
+        "排版字阶",
+        "Design Tokens"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用 4 级低饱和灰阶表面 + 8%–16% 细边框构建深邃空间感，彻底告别纯黑配纯白的刺眼对比和廉价发光阴影。",
+      "bestFor": "开发者工具、AI 工作台、工控/监控大屏与高质感暗色 SaaS 产品。",
+      "avoidWhen": "强光户外手持设备或需要大段印刷级长文阅读的纯文档站（应默认提供高对比浅色主题）。",
+      "antiPatterns": [
+        "直接用 #000000 背景配 #ffffff 纯白正文，产生强烈光晕疲劳",
+        "暗色模式下仍然用黑色 drop-shadow 制造层级（在黑底上根本看不见）",
+        "同时使用 3 种以上高饱和霓虹强调色"
+      ],
+      "screenshot": null,
+      "specPath": "entries/design-systems/linear-dark-elevation-system/spec.md",
+      "tokensPath": "entries/design-systems/linear-dark-elevation-system/tokens.json",
+      "snippetPath": "entries/design-systems/linear-dark-elevation-system/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#090a0d",
+          "bgSurface": "#111318",
+          "bgElevated": "#181b23",
+          "textPrimary": "#f4f5f8",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.16)",
+          "accent": "#5e6ad2",
+          "accentHover": "#717ce0",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontMono": "JetBrains Mono, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "22px",
+              "lineHeight": "1.25",
+              "weight": "600",
+              "tracking": "-0.025em"
+            },
+            "body": {
+              "size": "14px",
+              "lineHeight": "1.55",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.35",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "24px",
+          "cardPadding": "16px",
+          "elementGap": "10px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "14px"
+        },
+        "shadow": {
+          "subtle": "inset 0 1px 0 rgba(255,255,255,0.05)",
+          "popover": "0 20px 50px rgba(0,0,0,0.5)"
+        }
+      }
+    },
+    {
+      "id": "motion-components/radix-grid-smooth-accordion",
+      "title": "纯 CSS 平滑高度手风琴 (Grid 0fr→1fr Accordion)",
+      "sourceProduct": "Radix UI / Modern CSS",
+      "sourceUrl": "https://www.radix-ui.com/primitives/docs/components/accordion",
+      "category": "motion-components",
+      "tags": [
+        "手风琴",
+        "高度过渡",
+        "折叠面板",
+        "无障碍"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用 `grid-template-rows: 0fr → 1fr` 实现任意动态高度的丝滑展开收起，彻底告别写死 `max-height: 999px` 的节奏失真。",
+      "bestFor": "FAQ 列表、高级筛选折叠组、侧边属性检查器、变更日志折叠明细。",
+      "avoidWhen": "包含极长富文本或需要同时横向对比的多组内容（用 Tabs 更合适）。",
+      "antiPatterns": [
+        "用 max-height: 1000px 过渡，导致短内容收起时前 200ms 毫无动静",
+        "展开时不做任何过渡直接瞬间撑开，页面突兀跳动",
+        "忘记给触发按钮设 aria-expanded 和键盘聚焦态"
+      ],
+      "screenshot": null,
+      "specPath": "entries/motion-components/radix-grid-smooth-accordion/spec.md",
+      "tokensPath": "entries/motion-components/radix-grid-smooth-accordion/tokens.json",
+      "snippetPath": "entries/motion-components/radix-grid-smooth-accordion/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Radix UI",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#f4f4f5",
+          "textPrimary": "#111115",
+          "textSecondary": "#52525b",
+          "textMuted": "#71717a",
+          "borderSubtle": "#e4e4e7",
+          "borderStrong": "#d4d4d8",
+          "accent": "#111115",
+          "accentHover": "#27272a",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.6",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "0px",
+          "cardPadding": "14px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "motion-components/motion-magnetic-pill-nav",
+      "title": "弹性滑块导航胶囊 (Spring Sliding Pill Nav)",
+      "sourceProduct": "Motion / Vercel",
+      "sourceUrl": "https://motion.dev/docs/react-layout-animations",
+      "category": "motion-components",
+      "tags": [
+        "导航动效",
+        "布局过渡",
+        "滑块胶囊",
+        "前端组件"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "单个共享背景胶囊在激活或悬停项之间平滑滑行并自适应宽度，把生硬的 Tab 闪烁变成连续的物理移动。",
+      "bestFor": "顶部主导航栏、筛选 Tab 栏、设置页分区切换。",
+      "avoidWhen": "换行排布的多行标签云（跨行飞跃轨迹会显得杂乱）。",
+      "antiPatterns": [
+        "每个按钮各写一个独立背景淡入淡出，缺少空间连续感",
+        "字体加载完成前计算宽度且不监听 resize，导致滑块错位",
+        "在多行换行菜单上强行做跨行飞行滑块"
+      ],
+      "screenshot": null,
+      "specPath": "entries/motion-components/motion-magnetic-pill-nav/spec.md",
+      "tokensPath": "entries/motion-components/motion-magnetic-pill-nav/tokens.json",
+      "snippetPath": "entries/motion-components/motion-magnetic-pill-nav/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Motion / Vercel",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#09090b",
+          "bgSurface": "#141417",
+          "bgElevated": "#27272a",
+          "textPrimary": "#fafafa",
+          "textSecondary": "#a1a1aa",
+          "textMuted": "#71717a",
+          "borderSubtle": "rgba(255,255,255,0.09)",
+          "borderStrong": "rgba(255,255,255,0.18)",
+          "accent": "#fafafa",
+          "accentHover": "#e4e4e7",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "13.5px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.3",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "10px",
+          "cardPadding": "4px",
+          "elementGap": "4px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "999px",
+          "lg": "999px"
+        },
+        "shadow": {
+          "subtle": "0 1px 3px rgba(0,0,0,0.3)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "motion-components/numberflow-rolling-counter",
+      "title": "数字滚轮过渡组件 (Rolling Number Counter)",
+      "sourceProduct": "NumberFlow / Stripe",
+      "sourceUrl": "https://number-flow.barvian.me",
+      "category": "motion-components",
+      "tags": [
+        "数字动效",
+        "KPI",
+        "滚轮过渡",
+        "等宽数字"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "数值变动时按位独立纵滑过渡，配合 tabular-nums 与上下渐隐遮罩，让仪表盘实时数字变化顺滑如机械表盘。",
+      "bestFor": "实时营收看板、价格月付/年付切换、在线人数/订单统计、倒计时。",
+      "avoidWhen": "每秒刷新超过 10 次的高频传感器波形读数（高频动画反而让人看不清）。",
+      "antiPatterns": [
+        "未开 tabular-nums，导致数字 1 和 8 切换时整行左右抖动",
+        "把千分位逗号和货币符号也跟着一起滚动，视觉杂乱",
+        "动效时长超过 800ms，快速连续点击时严重滞后"
+      ],
+      "screenshot": null,
+      "specPath": "entries/motion-components/numberflow-rolling-counter/spec.md",
+      "tokensPath": "entries/motion-components/numberflow-rolling-counter/tokens.json",
+      "snippetPath": "entries/motion-components/numberflow-rolling-counter/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "NumberFlow",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0a0a0c",
+          "bgSurface": "#141418",
+          "bgElevated": "#1e1e26",
+          "textPrimary": "#f8fafc",
+          "textSecondary": "#94a3b8",
+          "textMuted": "#64748b",
+          "borderSubtle": "rgba(255,255,255,0.09)",
+          "borderStrong": "rgba(255,255,255,0.18)",
+          "accent": "#60a5fa",
+          "accentHover": "#93c5fd",
+          "danger": "#f87171"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "36px",
+              "lineHeight": "1.1",
+              "weight": "700",
+              "tracking": "-0.03em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "14px",
+          "cardPadding": "22px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "14px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/vercel-shimmer-skeleton-reveal",
+      "title": "零跳动骨架屏平滑显现 (Zero-CLS Skeleton Reveal)",
+      "sourceProduct": "Vercel Geist",
+      "sourceUrl": "https://vercel.com/geist/skeleton",
+      "category": "micro-interactions",
+      "tags": [
+        "骨架屏",
+        "加载动效",
+        "零跳动",
+        "平滑过渡"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "骨架占位尺寸与真实内容 1:1 严格对齐，柔和斜向微光扫过并在数据就绪时 220ms 交叉淡入，彻底消除页面跳动。",
+      "bestFor": "列表页、仪表盘卡片、详情页首屏异步数据加载。",
+      "avoidWhen": "耗时小于 150ms 的极快本地渲染（闪烁一下骨架屏反而显得卡顿）。",
+      "antiPatterns": [
+        "骨架高度 40px、真实内容高度 120px，加载完整个页面剧烈下跳（高 CLS）",
+        "在每个小模块都放一个旋转大菊花 Spinner，满屏转圈令人焦虑",
+        "微光对比度过强、速度过快，像警灯一样晃眼"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/vercel-shimmer-skeleton-reveal/spec.md",
+      "tokensPath": "entries/micro-interactions/vercel-shimmer-skeleton-reveal/tokens.json",
+      "snippetPath": "entries/micro-interactions/vercel-shimmer-skeleton-reveal/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel Geist",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0a0a0c",
+          "bgSurface": "#141418",
+          "bgElevated": "#1f1f26",
+          "textPrimary": "#f4f4f6",
+          "textSecondary": "#a1a1aa",
+          "textMuted": "#71717a",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.16)",
+          "accent": "#60a5fa",
+          "accentHover": "#93c5fd",
+          "danger": "#f87171"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.5",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.3",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "18px",
+          "elementGap": "10px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/vaul-spring-drawer-sheet",
+      "title": "弹性底部抽屉与阻尼过渡 (Spring Drawer Sheet)",
+      "sourceProduct": "Vaul / Emil Kowalski",
+      "sourceUrl": "https://vaul.emilkowal.ski",
+      "category": "micro-interactions",
+      "tags": [
+        "抽屉动效",
+        "弹性曲线",
+        "背景微缩",
+        "移动端与Web"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "抽屉从底部以弹性减速曲线滑出时，背景画布同步轻微缩小并圆角化，营造清晰的空间层级与物理手感。",
+      "bestFor": "移动端操作面板、快速编辑表单、详情抽屉、筛选面板。",
+      "avoidWhen": "需要同时对照底层页面左右两栏编辑的桌面端复杂表单（用侧边分栏更合适）。",
+      "antiPatterns": [
+        "使用生硬的 linear 匀速滑动，毫无物理惯性感",
+        "抽屉滑出时间超过 500ms，显得迟钝拖沓",
+        "背景页面没有锁定滚动，滑动抽屉时底层页面跟着乱跑"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/vaul-spring-drawer-sheet/spec.md",
+      "tokensPath": "entries/micro-interactions/vaul-spring-drawer-sheet/tokens.json",
+      "snippetPath": "entries/micro-interactions/vaul-spring-drawer-sheet/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vaul",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#09090b",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#f4f4f5",
+          "textPrimary": "#09090b",
+          "textSecondary": "#71717a",
+          "textMuted": "#a1a1aa",
+          "borderSubtle": "#e4e4e7",
+          "borderStrong": "#d4d4d8",
+          "accent": "#18181b",
+          "accentHover": "#27272a",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.35",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.5",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "14px",
+          "cardPadding": "18px",
+          "elementGap": "10px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "12px",
+          "lg": "16px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 -12px 32px rgba(0,0,0,0.22)"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/linear-spotlight-border-card",
+      "title": "柔光追踪边框卡片 (Hover Spotlight Card)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app/features",
+      "category": "micro-interactions",
+      "tags": [
+        "柔光动效",
+        "鼠标追踪",
+        "暗色高级感",
+        "卡片交互"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用极克制的径向柔光随指针在 1px 边框与表面微弱流转，赋予暗色界面细腻的材质光感而不刺眼。",
+      "bestFor": "产品特性网格、深色工作台快捷入口卡片、定价对比卡。",
+      "avoidWhen": "高频密集读写的纯数据表格行（光效会干扰文字阅读）。",
+      "antiPatterns": [
+        "把光斑做成高饱和彩虹霓虹灯，廉价感扑面而来",
+        "每帧触发重排（改 top/left）导致低端机掉帧，应只更新 CSS 变量或 transform",
+        "白底浅色模式下硬套白色光斑，完全看不出层次"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/linear-spotlight-border-card/spec.md",
+      "tokensPath": "entries/micro-interactions/linear-spotlight-border-card/tokens.json",
+      "snippetPath": "entries/micro-interactions/linear-spotlight-border-card/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#090a0d",
+          "bgSurface": "#12141a",
+          "bgElevated": "#181b24",
+          "textPrimary": "#f3f4f6",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.18)",
+          "accent": "#818cf8",
+          "accentHover": "#a5b4fc",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.35",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.5",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "14px",
+          "cardPadding": "20px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "12px",
+          "lg": "14px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/stripe-morphing-submit-button",
+      "title": "状态变形提交按钮 (Morphing Submit Button)",
+      "sourceProduct": "Stripe",
+      "sourceUrl": "https://stripe.com/payments/checkout",
+      "category": "micro-interactions",
+      "tags": [
+        "按钮动效",
+        "状态变形",
+        "加载反馈",
+        "微交互"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "提交 → 加载转圈 → 成功对勾在同一按钮内平滑变形，定宽防抖动，把等待焦虑转化成确定感。",
+      "bestFor": "支付确认、表单保存、关键配置发布等需要明确异步结果的按钮。",
+      "avoidWhen": "纯页面跳转链接或瞬时本地切换（无需人为伪造加载过程）。",
+      "antiPatterns": [
+        "加载态把按钮宽度突然缩窄，导致旁边按钮跟着左右跳动",
+        "成功态一闪而过 200ms 就消失，用户没看清到底保存没",
+        "未防重复点击，连点三次发出三个重复请求"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/stripe-morphing-submit-button/spec.md",
+      "tokensPath": "entries/micro-interactions/stripe-morphing-submit-button/tokens.json",
+      "snippetPath": "entries/micro-interactions/stripe-morphing-submit-button/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Stripe",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0d1117",
+          "bgSurface": "#161b22",
+          "bgElevated": "#21262d",
+          "textPrimary": "#ffffff",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6e7681",
+          "borderSubtle": "rgba(255,255,255,0.1)",
+          "borderStrong": "rgba(255,255,255,0.2)",
+          "accent": "#635bff",
+          "accentHover": "#7a73ff",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.3",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "16px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "9px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 4px 14px rgba(99,91,255,0.35)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "navigation/linear-command-menu",
+      "title": "全局命令面板 (Command Menu)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app/docs",
+      "category": "navigation",
+      "tags": [
+        "⌘K",
+        "键盘优先",
+        "全局导航",
+        "快捷操作"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用 ⌘K 单入口聚合搜索与高频动作，按当前上下文动态分组，全程免鼠标完成跳转与执行。",
+      "bestFor": "高频操作的 SaaS 工作台、研发/运营控制台、多视图工具软件。",
+      "avoidWhen": "面向低频一次性访客的营销官网或简单表单页（用户不会记 ⌘K）。",
+      "antiPatterns": [
+        "把所有菜单塞进一个无分组的长列表，导致扫描效率骤降",
+        "选中态只改文字颜色不给整行高亮背景，键盘导航时极易丢失视线",
+        "打开面板时未自动聚焦输入框，或关闭后未将焦点归还触发元素"
+      ],
+      "screenshot": null,
+      "specPath": "entries/navigation/linear-command-menu/spec.md",
+      "tokensPath": "entries/navigation/linear-command-menu/tokens.json",
+      "snippetPath": "entries/navigation/linear-command-menu/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0b0c0e",
+          "bgSurface": "#14151a",
+          "bgElevated": "#1c1e26",
+          "textPrimary": "#f4f5f8",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.16)",
+          "accent": "#5e6ad2",
+          "accentHover": "#6f7bf0",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontMono": "JetBrains Mono, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "12px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.25)",
+          "popover": "0 20px 50px rgba(0,0,0,0.45)"
+        }
+      }
+    },
+    {
+      "id": "navigation/supabase-collapsible-sidebar",
+      "title": "双层可折叠侧边栏 (Collapsible Studio Sidebar)",
+      "sourceProduct": "Supabase Studio",
+      "sourceUrl": "https://supabase.com/design-system",
+      "category": "navigation",
+      "tags": [
+        "侧边栏",
+        "双层导航",
+        "工作台",
+        "可折叠"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "外层 52px 图标轨 + 内层 210px 上下文子菜单，既保住主画布宽度又让复杂模块层级一目了然。",
+      "bestFor": "包含多业务模块（如数据库/鉴权/日志/设置）的 B 端控制台与开发者后台。",
+      "avoidWhen": "一级菜单少于 5 个且无二级分类的轻量工具（用单层侧边栏或顶栏更干净）。",
+      "antiPatterns": [
+        "三级以上手风琴嵌套，导致侧边栏出现横向滚动条",
+        "折叠后既没有 Tooltip 也没有辨识度高的图标，用户全靠盲猜",
+        "侧边栏背景用高饱和度品牌色铺满，喧宾夺主"
+      ],
+      "screenshot": null,
+      "specPath": "entries/navigation/supabase-collapsible-sidebar/spec.md",
+      "tokensPath": "entries/navigation/supabase-collapsible-sidebar/tokens.json",
+      "snippetPath": "entries/navigation/supabase-collapsible-sidebar/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Supabase Studio",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#121212",
+          "bgSurface": "#171717",
+          "bgElevated": "#1f1f1f",
+          "textPrimary": "#ededed",
+          "textSecondary": "#a0a0a0",
+          "textMuted": "#6e6e6e",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.16)",
+          "accent": "#3ecf8e",
+          "accentHover": "#34b27b",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "JetBrains Mono, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "12px",
+          "elementGap": "4px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 8px 24px rgba(0,0,0,0.4)"
+        }
+      }
+    },
+    {
+      "id": "layout/apple-hig-split-view",
+      "title": "自适应主从分栏布局 (Navigation Split View)",
+      "sourceProduct": "Apple HIG",
+      "sourceUrl": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+      "category": "layout",
+      "tags": [
+        "分栏布局",
+        "主从视图",
+        "响应式",
+        "设置页"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "桌面端左侧列表 + 右侧详情即时联动，窄屏自动退化为单栏栈导航，信息密度与专注度兼得。",
+      "bestFor": "邮件/工单列表、系统设置页、文档管理、主从明细审核界面。",
+      "avoidWhen": "需要全宽横向滚动的甘特图、宽报表或画布编辑器。",
+      "antiPatterns": [
+        "左侧列表塞进过多操作按钮和长文案，导致频繁换行",
+        "两侧共用整个页面滚动条，切换条目时页面跳回顶部",
+        "窄屏下强行并排压缩，导致文字挤成竖条"
+      ],
+      "screenshot": null,
+      "specPath": "entries/layout/apple-hig-split-view/spec.md",
+      "tokensPath": "entries/layout/apple-hig-split-view/tokens.json",
+      "snippetPath": "entries/layout/apple-hig-split-view/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Apple HIG",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#f5f5f7",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#1d1d1f",
+          "textSecondary": "#6e6e73",
+          "textMuted": "#86868b",
+          "borderSubtle": "rgba(0,0,0,0.08)",
+          "borderStrong": "rgba(0,0,0,0.16)",
+          "accent": "#0071e3",
+          "accentHover": "#0077ed",
+          "danger": "#d70015"
+        },
+        "typography": {
+          "fontSans": "-apple-system, BlinkMacSystemFont, SF Pro Text, sans-serif",
+          "fontMono": "SFMono-Regular, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "20px",
+              "lineHeight": "1.3",
+              "weight": "600",
+              "tracking": "-0.02em"
+            },
+            "body": {
+              "size": "14px",
+              "lineHeight": "1.6",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "20px",
+          "cardPadding": "24px",
+          "elementGap": "10px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "14px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.04)",
+          "popover": "0 12px 32px rgba(0,0,0,0.12)"
+        }
+      }
+    },
+    {
+      "id": "layout/vercel-page-header-tabs",
+      "title": "控制台页头与二级标签栏 (Console Header & Tabs)",
+      "sourceProduct": "Vercel",
+      "sourceUrl": "https://vercel.com/geist/introduction",
+      "category": "layout",
+      "tags": [
+        "页头布局",
+        "标签导航",
+        "深链状态",
+        "工作台"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "面包屑 + 主操作按钮居顶、二级标签紧贴底部分隔线，且每个标签状态同步到 URL，刷新与分享不丢上下文。",
+      "bestFor": "项目详情页、多维度管理控制台（概览/部署/日志/环境变量/设置）。",
+      "avoidWhen": "步骤严格线性的向导流程（应使用 Stepper 而非自由切换的 Tabs）。",
+      "antiPatterns": [
+        "在页头堆砌 4–5 个同等权重的彩色按钮，主次不分",
+        "Tab 数量超过 8 个导致换行成两排",
+        "把 Tab 状态只存内存不写 URL，刷新页面直接跳回第一个 Tab"
+      ],
+      "screenshot": null,
+      "specPath": "entries/layout/vercel-page-header-tabs/spec.md",
+      "tokensPath": "entries/layout/vercel-page-header-tabs/tokens.json",
+      "snippetPath": "entries/layout/vercel-page-header-tabs/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel Geist",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#fafafa",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#171717",
+          "textSecondary": "#666666",
+          "textMuted": "#8f8f8f",
+          "borderSubtle": "#eaeaea",
+          "borderStrong": "#d4d4d4",
+          "accent": "#000000",
+          "accentHover": "#262626",
+          "danger": "#e00000"
+        },
+        "typography": {
+          "fontSans": "Geist, Inter, -apple-system, sans-serif",
+          "fontMono": "Geist Mono, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "22px",
+              "lineHeight": "1.3",
+              "weight": "600",
+              "tracking": "-0.025em"
+            },
+            "body": {
+              "size": "14px",
+              "lineHeight": "1.5",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "24px",
+          "cardPadding": "20px",
+          "elementGap": "12px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.04)",
+          "popover": "0 10px 30px rgba(0,0,0,0.1)"
+        }
+      }
+    },
+    {
+      "id": "data-display/stripe-filter-chip-table",
+      "title": "筛选胶囊数据表 (Filter Chip Data Table)",
+      "sourceProduct": "Stripe Dashboard",
+      "sourceUrl": "https://docs.stripe.com/stripe-apps/patterns",
+      "category": "data-display",
+      "tags": [
+        "数据表格",
+        "筛选胶囊",
+        "等宽数字",
+        "金融级密度"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用轻量「+ 属性」筛选胶囊取代臃肿多行表单，数值列强制 tabular-nums 右对齐，高密度信息依然一眼可扫。",
+      "bestFor": "交易流水、订单管理、设备台账、日志检索等高密度 B 端列表。",
+      "avoidWhen": "移动端小屏展示复杂多列数据（应转为结构化卡片列表）。",
+      "antiPatterns": [
+        "表格上方堆两三排传统输入框 + 重置/查询大按钮，吃掉半个首屏",
+        "数字列左对齐且未启用 tabular-nums，小数点错位无法竖向比对",
+        "给每一格加全包围粗边框，像 2005 年的 Excel 表格"
+      ],
+      "screenshot": null,
+      "specPath": "entries/data-display/stripe-filter-chip-table/spec.md",
+      "tokensPath": "entries/data-display/stripe-filter-chip-table/tokens.json",
+      "snippetPath": "entries/data-display/stripe-filter-chip-table/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Stripe",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#f7f9fc",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#1a1f36",
+          "textSecondary": "#4f566b",
+          "textMuted": "#697386",
+          "borderSubtle": "#e3e8ee",
+          "borderStrong": "#cbd5e1",
+          "accent": "#635bff",
+          "accentHover": "#5449f5",
+          "danger": "#df1b41"
+        },
+        "typography": {
+          "fontSans": "-apple-system, BlinkMacSystemFont, Inter, sans-serif",
+          "fontMono": "SFMono-Regular, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "15px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.35",
+              "weight": "600"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "14px",
+          "cardPadding": "16px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(26,31,54,0.06)",
+          "popover": "0 8px 20px rgba(26,31,54,0.12)"
+        }
+      }
+    },
+    {
+      "id": "data-display/shadcn-kpi-metric-strip",
+      "title": "克制型核心指标卡 (Restrained KPI Metric Strip)",
+      "sourceProduct": "shadcn/ui",
+      "sourceUrl": "https://ui.shadcn.com/docs/components/data-table",
+      "category": "data-display",
+      "tags": [
+        "指标卡",
+        "仪表盘",
+        "数字层级",
+        "极简排版"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "单卡只放「指标名 + 核心大数字 + 环比变化」3 个元素，去图标噪音、去彩色渐变底，让数字本身成为视觉主角。",
+      "bestFor": "运营总览、监控看板顶部的 3–4 项核心 KPI 汇总条。",
+      "avoidWhen": "需要展示复杂多维趋势曲线或超过 6 个指标并排的场景。",
+      "antiPatterns": [
+        "给每个 KPI 卡片配不同亮色背景或彩虹渐变，像营销海报不像专业看板",
+        "在卡片里塞进大圆环进度条 + 图标 + 三行副标题，重点全被淹没",
+        "没有数据时直接显示 0%，让用户误以为业务归零"
+      ],
+      "screenshot": null,
+      "specPath": "entries/data-display/shadcn-kpi-metric-strip/spec.md",
+      "tokensPath": "entries/data-display/shadcn-kpi-metric-strip/tokens.json",
+      "snippetPath": "entries/data-display/shadcn-kpi-metric-strip/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "shadcn/ui",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#f4f4f5",
+          "textPrimary": "#09090b",
+          "textSecondary": "#71717a",
+          "textMuted": "#a1a1aa",
+          "borderSubtle": "#e4e4e7",
+          "borderStrong": "#d4d4d8",
+          "accent": "#18181b",
+          "accentHover": "#27272a",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "26px",
+              "lineHeight": "1.2",
+              "weight": "600",
+              "tracking": "-0.03em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "18px",
+          "elementGap": "6px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.03)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "forms-inputs/shadcn-searchable-combobox",
+      "title": "可搜索组合选择器 (Searchable Combobox)",
+      "sourceProduct": "shadcn/ui",
+      "sourceUrl": "https://ui.shadcn.com/docs/components/combobox",
+      "category": "forms-inputs",
+      "tags": [
+        "选择器",
+        "搜索过滤",
+        "键盘导航",
+        "表单控件"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "把长下拉菜单升级为「输入即过滤 + 勾选态清晰 + 键盘闭环」的组合框，彻底解决 20 项以上选项难找的痛点。",
+      "bestFor": "国家/城市、负责人、项目切换、标签归类等超过 8 个选项的选择场景。",
+      "avoidWhen": "只有 2–4 个固定互斥选项（直接用分段控件或单选框，少一次点击）。",
+      "antiPatterns": [
+        "给 50 个选项使用不可搜索的普通下拉框",
+        "选中后关闭浮层却把焦点丢到 body，键盘用户被迫重新 Tab",
+        "选项文字过长导致换行且没有视觉对齐"
+      ],
+      "screenshot": null,
+      "specPath": "entries/forms-inputs/shadcn-searchable-combobox/spec.md",
+      "tokensPath": "entries/forms-inputs/shadcn-searchable-combobox/tokens.json",
+      "snippetPath": "entries/forms-inputs/shadcn-searchable-combobox/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "shadcn/ui",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#f4f4f5",
+          "textPrimary": "#09090b",
+          "textSecondary": "#52525b",
+          "textMuted": "#71717a",
+          "borderSubtle": "#e4e4e7",
+          "borderStrong": "#a1a1aa",
+          "accent": "#18181b",
+          "accentHover": "#27272a",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "8px",
+          "cardPadding": "6px",
+          "elementGap": "6px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.05)",
+          "popover": "0 10px 25px rgba(0,0,0,0.1)"
+        }
+      }
+    },
+    {
+      "id": "forms-inputs/raycast-hotkey-recorder",
+      "title": "快捷键录制输入框 (Hotkey Recorder Input)",
+      "sourceProduct": "Raycast",
+      "sourceUrl": "https://manual.raycast.com/command-aliases-and-hotkeys",
+      "category": "forms-inputs",
+      "tags": [
+        "快捷键",
+        "录制器",
+        "键盘交互",
+        "高级设置"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "点击进入录制态直接监听组合键，以清晰键帽渲染修饰键，并即时提示冲突，消除手打字符串的配置出错。",
+      "bestFor": "效率工具、编辑器、工作台设置页的自定义快捷键配置。",
+      "avoidWhen": "纯移动端触屏应用或极少使用键盘的普通消费端表单。",
+      "antiPatterns": [
+        "让用户手动输入字符串如 Ctrl+Alt+P，格式五花八门极易失效",
+        "录制态与普通态外观几乎一致，用户不知道此刻按键会被截获",
+        "未屏蔽单独按字母键作为全局快捷键，导致正常打字被劫持"
+      ],
+      "screenshot": null,
+      "specPath": "entries/forms-inputs/raycast-hotkey-recorder/spec.md",
+      "tokensPath": "entries/forms-inputs/raycast-hotkey-recorder/tokens.json",
+      "snippetPath": "entries/forms-inputs/raycast-hotkey-recorder/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Raycast",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#111113",
+          "bgSurface": "#18181b",
+          "bgElevated": "#27272a",
+          "textPrimary": "#fafafa",
+          "textSecondary": "#a1a1aa",
+          "textMuted": "#71717a",
+          "borderSubtle": "rgba(255,255,255,0.1)",
+          "borderStrong": "rgba(255,255,255,0.2)",
+          "accent": "#ff6363",
+          "accentHover": "#ff7878",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "SFMono-Regular, ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "14px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "-0.01em"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.45",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "12px",
+          "elementGap": "6px"
+        },
+        "radius": {
+          "sm": "5px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "inset 0 -1px 0 rgba(0,0,0,0.4)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "feedback-states/vercel-actionable-empty-state",
+      "title": "可执行空状态面板 (Actionable Empty State)",
+      "sourceProduct": "Vercel Geist",
+      "sourceUrl": "https://vercel.com/geist/empty-state",
+      "category": "feedback-states",
+      "tags": [
+        "空状态",
+        "新手引导",
+        "零数据态",
+        "转化"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "用「1 句现状说明 + 1 个核心行动按钮 + 1 个辅助文档链接」替代冰冷的“暂无数据”，把死胡同变成起点。",
+      "bestFor": "首次进入的工作区、空项目列表、尚无记录的日志或收藏夹页面。",
+      "avoidWhen": "筛选条件导致的零结果（应优先给「清空筛选」而非「新建项目」）。",
+      "antiPatterns": [
+        "只写一行干巴巴的“No Data”且不给任何下一步操作",
+        "请求还没完成就先渲染空状态，导致页面闪烁误导用户以为数据丢了",
+        "把接口 500 报错当成空数组渲染，掩盖真实故障"
+      ],
+      "screenshot": null,
+      "specPath": "entries/feedback-states/vercel-actionable-empty-state/spec.md",
+      "tokensPath": "entries/feedback-states/vercel-actionable-empty-state/tokens.json",
+      "snippetPath": "entries/feedback-states/vercel-actionable-empty-state/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel Geist",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#fafafa",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#171717",
+          "textSecondary": "#666666",
+          "textMuted": "#8f8f8f",
+          "borderSubtle": "#e5e5e5",
+          "borderStrong": "#d4d4d4",
+          "accent": "#171717",
+          "accentHover": "#333333",
+          "danger": "#e00000"
+        },
+        "typography": {
+          "fontSans": "Geist, Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "16px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.015em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.55",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "44px",
+          "elementGap": "10px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "10px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "feedback-states/shadcn-destructive-confirm-dialog",
+      "title": "破坏性操作确认弹窗 (Destructive Confirm Dialog)",
+      "sourceProduct": "shadcn/ui",
+      "sourceUrl": "https://ui.shadcn.com/docs/components/dialog",
+      "category": "feedback-states",
+      "tags": [
+        "模态弹窗",
+        "危险确认",
+        "无障碍",
+        "防误操作"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "把“取消”设为默认焦点、危险按钮明确写动词（如“永久删除项目”而非模糊的“确定”），兼顾防误触与键盘无障碍。",
+      "bestFor": "删除数据、撤销密钥、覆盖生产配置等不可逆的高风险操作。",
+      "avoidWhen": "可轻松撤销的常规操作（直接执行并提供带「撤销」按钮的 Toast，比弹窗更流畅）。",
+      "antiPatterns": [
+        "两个按钮都写成「确定 / 取消」，用户不看正文就习惯性点确定",
+        "把高危操作和普通提交用同一个主色按钮，缺乏视觉警示",
+        "连普通归档、移动列表这种可撤销操作也弹确认框打断用户"
+      ],
+      "screenshot": null,
+      "specPath": "entries/feedback-states/shadcn-destructive-confirm-dialog/spec.md",
+      "tokensPath": "entries/feedback-states/shadcn-destructive-confirm-dialog/tokens.json",
+      "snippetPath": "entries/feedback-states/shadcn-destructive-confirm-dialog/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "shadcn/ui",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#f4f4f5",
+          "textPrimary": "#09090b",
+          "textSecondary": "#52525b",
+          "textMuted": "#71717a",
+          "borderSubtle": "#e4e4e7",
+          "borderStrong": "#d4d4d8",
+          "accent": "#18181b",
+          "accentHover": "#27272a",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "16px",
+              "lineHeight": "1.4",
+              "weight": "600",
+              "tracking": "-0.015em"
+            },
+            "body": {
+              "size": "13.5px",
+              "lineHeight": "1.55",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.4",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "22px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 20px 40px rgba(0,0,0,0.16)"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/vercel-nonblocking-undo-toast",
+      "title": "非阻塞可撤销轻提示 (Actionable Undo Toast)",
+      "sourceProduct": "Vercel Geist",
+      "sourceUrl": "https://vercel.com/geist/toast",
+      "category": "micro-interactions",
+      "tags": [
+        "Toast",
+        "撤销操作",
+        "微交互",
+        "非阻塞反馈"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "把“操作成功”升级为可逆安全网：右下角轻量浮现 4 秒，附带单步「撤销」按钮，免去繁琐二次确认框。",
+      "bestFor": "归档条目、复制链接、移入回收站、快速切换状态等高频可逆动作。",
+      "avoidWhen": "包含长段报错堆栈或必须用户阅读后才能继续的关键阻塞错误。",
+      "antiPatterns": [
+        "成功和失败提示一秒刷出七八条铺满半边屏幕",
+        "把重要表单校验错误放进 3 秒自动消失的 Toast 里，用户来不及读",
+        "悬停在 Toast 上想点撤销时它突然消失"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/vercel-nonblocking-undo-toast/spec.md",
+      "tokensPath": "entries/micro-interactions/vercel-nonblocking-undo-toast/tokens.json",
+      "snippetPath": "entries/micro-interactions/vercel-nonblocking-undo-toast/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel Geist",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#171717",
+          "bgElevated": "#262626",
+          "textPrimary": "#ffffff",
+          "textSecondary": "#a3a3a3",
+          "textMuted": "#737373",
+          "borderSubtle": "rgba(255,255,255,0.12)",
+          "borderStrong": "rgba(255,255,255,0.2)",
+          "accent": "#60a5fa",
+          "accentHover": "#93c5fd",
+          "danger": "#f87171"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "13.5px",
+              "lineHeight": "1.4",
+              "weight": "500",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "12px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "8px",
+          "cardPadding": "12px",
+          "elementGap": "12px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 10px 28px rgba(0,0,0,0.22)"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/linear-segmented-control",
+      "title": "滑动胶囊分段切换 (Sliding Segmented Control)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app/method",
+      "category": "micro-interactions",
+      "tags": [
+        "分段控件",
+        "视图切换",
+        "状态过渡",
+        "微交互"
+      ],
+      "collectedAt": "2026-12-18",
+      "highlight": "2–4 个互斥视图/模式用紧凑分段胶囊即时切换，选中滑块 150ms 平滑过渡，比下拉框少一次点击且所有选项一目了然。",
+      "bestFor": "列表/看板切换、日/周/月维度切换、浅色/深色/跟随系统偏好切换。",
+      "avoidWhen": "选项超过 5 个或单个标签文字超过 6 个字（会严重挤压变形）。",
+      "antiPatterns": [
+        "往分段控件里硬塞 6–7 个选项，挤成一团",
+        "动效时长设到 400ms 以上，连续点击时感觉粘滞迟钝",
+        "选中态和未选态对比度太低，在低亮度屏幕上分不清当前选了谁"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/linear-segmented-control/spec.md",
+      "tokensPath": "entries/micro-interactions/linear-segmented-control/tokens.json",
+      "snippetPath": "entries/micro-interactions/linear-segmented-control/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#f2f3f5",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#111318",
+          "textSecondary": "#5c6270",
+          "textMuted": "#8b92a1",
+          "borderSubtle": "rgba(17,19,24,0.08)",
+          "borderStrong": "rgba(17,19,24,0.16)",
+          "accent": "#5e6ad2",
+          "accentHover": "#4c58c4",
+          "danger": "#dc2626"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace",
+          "scale": {
+            "title": {
+              "size": "13.5px",
+              "lineHeight": "1.3",
+              "weight": "500",
+              "tracking": "0"
+            },
+            "body": {
+              "size": "13px",
+              "lineHeight": "1.4",
+              "weight": "400"
+            },
+            "caption": {
+              "size": "11.5px",
+              "lineHeight": "1.3",
+              "weight": "500"
+            }
+          }
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "3px",
+          "elementGap": "2px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.08)",
+          "popover": "none"
+        }
+      }
+    }
+  ]
+}

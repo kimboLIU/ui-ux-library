@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--text:#171717;--muted:#666;--border:#e5e5e5;}
+  *{box-sizing:border-box} body{margin:0;padding:28px;background:#fff;color:var(--text);font:13.5px/1.55 -apple-system,Inter,sans-serif}
+  .empty{border:1px dashed #d4d4d4;border-radius:12px;background:#fafafa;padding:48px 24px;text-align:center;max-width:560px;margin:0 auto}
+  .icon{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:18px}
+  h2{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.015em}
+  p{margin:0 auto 18px;max-width:40ch;color:var(--muted)}
+  .actions{display:flex;justify-content:center;gap:10px}
+  .btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px;font-weight:500;cursor:pointer}
+  .btn.pri{background:#171717;color:#fff;border-color:#171717}
+</style>
+</head>
+<body>
+<section class="empty">
+  <div class="icon" aria-hidden="true">◻</div>
+  <h2>尚未创建任何 Webhook 规则</h2>
+  <p>配置 Webhook 后，每当有新条目收录或状态变更时，系统会自动推送结构化事件到你的服务。</p>
+  <div class="actions">
+    <button class="btn pri" onclick="this.textContent='已打开创建抽屉 ✓'">创建第一条规则</button>
+    <button class="btn">查看接入文档</button>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09090b;color:#fafafa;font:13.5px/1.4 Inter,-apple-system,sans-serif}
+  .nav{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#141417;border:1px solid rgba(255,255,255,.1)}
+  .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#27272a;transition:transform .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1)}
+  .nav button{position:relative;z-index:1;border:0;background:transparent;color:#a1a1aa;padding:7px 14px;border-radius:999px;cursor:pointer;font:500 13px inherit;transition:color .18s}
+  .nav button[aria-current="true"],.nav button:hover{color:#fafafa}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <span class="pill" id="pill"></span>
+  <button aria-current="true">概览</button>
+  <button>动效组件</button>
+  <button>Design Tokens</button>
+  <button>日志</button>
+</nav>
+<script>
+const pill=document.getElementById('pill'), btns=[...document.querySelectorAll('#nav button')];
+let idx=0;
+function move(i){
+  idx=i; const b=btns[i];
+  btns.forEach((x,k)=>x.setAttribute('aria-current',String(k===i)));
+  pill.style.width=b.offsetWidth+'px';
+  pill.style.transform=`translateX(${b.offsetLeft}px)`;
+}
+btns.forEach((b,i)=>b.onclick=()=>move(i));
+move(0);
+setInterval(()=>move((idx+1)%btns.length),1800);
+</script>
+</body>
+</html>

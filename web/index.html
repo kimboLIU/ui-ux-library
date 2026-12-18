@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {}
+  </script>
+  <title>UI/UX 个人设计库</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="库导航">
+      <div class="brand">
+        <div class="brand-mark">UX</div>
+        <div>
+          <div class="brand-title">UI/UX 个人设计库</div>
+          <div class="brand-sub">Curated Design Vault</div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">设计分类</div>
+        <ul class="nav-list" id="categoryNav"></ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">每日收录批次</div>
+        <ul class="nav-list" id="dailyNav"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-btn" id="openCuratorPrompt">
+          <span>收录官提示词</span>
+          <span class="nav-count">01</span>
+        </button>
+        <button class="nav-btn" id="openBuilderPrompt">
+          <span>设计执行官提示词</span>
+          <span class="nav-count">02</span>
+        </button>
+        <div class="schedule-pill" title="每天 22:00 (Asia/Shanghai) 自动收录 10-20 条">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>每日 22:00 · 10–20 条</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索组件、产品名、标签或亮点…"
+            autocomplete="off"
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn" id="refreshBtn" type="button">刷新数据</button>
+          <button class="btn" id="themeToggle" type="button">深色模式</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="pageTitle">全部 UI/UX 收录</h1>
+            <p class="page-meta" id="pageMeta">正在读取设计库索引…</p>
+          </div>
+          <div class="stats-strip">
+            <span>总收录 <strong id="totalCount">0</strong></span>
+            <span>最近更新 <strong id="updatedAt">—</strong></span>
+          </div>
+        </div>
+
+        <section id="emptyState" class="empty-state" hidden>
+          <span class="empty-eyebrow">定时任务已配置 · 每天 22:00 (Asia/Shanghai)</span>
+          <h2>设计库已就绪，等待第一批 10–20 条收录</h2>
+          <p>
+            本库只收录真实上线产品与工程化设计系统（Mobbin、Linear、Stripe、Vercel、Raycast、Component Gallery、shadcn/ui、Apple HIG 等），自动过滤概念飞机稿。收录完成后刷新本页，即可在此浏览截图、实时交互代码、Design Tokens 与 UX 护栏。
+          </p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" id="emptyCuratorBtn" type="button">查看收录官提示词</button>
+            <button class="btn" id="emptyBuilderBtn" type="button">查看设计执行官提示词</button>
+          </div>
+          <div class="empty-grid">
+            <div class="empty-item">
+              <strong>6 大固定分类</strong>
+              导航 / 布局 / 数据展示 / 表单 / 反馈 / 微交互
+            </div>
+            <div class="empty-item">
+              <strong>双层可用结构</strong>
+              人类可逛预览 + AI 可直接继承的 Tokens 与护栏
+            </div>
+            <div class="empty-item">
+              <strong>每日自动去重</strong>
+              每晚 22:00 自动比对 index.md，稳步扩充不重复
+            </div>
+          </div>
+        </section>
+
+        <section id="entriesGrid" class="grid" aria-label="设计条目列表"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Entry Inspector Dialog -->
+  <dialog id="inspectorDialog" class="inspector" closedby="any" aria-labelledby="inspectorTitle">
+    <div class="inspector-shell">
+      <div class="inspector-header">
+        <div class="inspector-title-group">
+          <h2 id="inspectorTitle">条目详情</h2>
+          <div class="inspector-sub" id="inspectorSub"></div>
+        </div>
+        <button class="btn" id="closeInspector" type="button">关闭</button>
+      </div>
+      <div class="inspector-tabs" id="inspectorTabs" role="tablist">
+        <button class="tab-btn" role="tab" data-tab="preview" aria-selected="true" type="button">实时预览</button>
+        <button class="tab-btn" role="tab" data-tab="spec" aria-selected="false" type="button">设计规范与护栏</button>
+        <button class="tab-btn" role="tab" data-tab="tokens" aria-selected="false" type="button">Design Tokens</button>
+        <button class="tab-btn" role="tab" data-tab="code" aria-selected="false" type="button">代码片段</button>
+      </div>
+      <div class="inspector-body" id="inspectorBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Prompt Viewer Dialog -->
+  <dialog id="promptDialog" class="inspector" closedby="any" aria-labelledby="promptDialogTitle">
+    <div class="inspector-shell">
+      <div class="inspector-header">
+        <div class="inspector-title-group">
+          <h2 id="promptDialogTitle">提示词</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="copyPromptBtn" type="button">一键复制</button>
+          <button class="btn" id="closePromptDialog" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="inspector-body">
+        <pre class="code-box" id="promptDialogBody" style="white-space:pre-wrap;"></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

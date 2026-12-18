@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0c;color:#f8fafc;font:13.5px/1.4 Inter,-apple-system,sans-serif}
+  .box{text-align:center}
+  .price{display:inline-flex;align-items:baseline;font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;mask-image:linear-gradient(to bottom,transparent,black 18%,black 82%,transparent)}
+  .col{height:44px;overflow:hidden;display:inline-block;line-height:44px}
+  .reel{display:flex;flex-direction:column;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+  .unit{font-size:15px;color:#94a3b8;font-weight:500;margin-left:4px}
+  .seg{margin-top:14px;display:inline-flex;padding:3px;border-radius:999px;background:#18181f;border:1px solid rgba(255,255,255,.09);gap:2px}
+  .seg button{border:0;background:transparent;color:#94a3b8;padding:5px 14px;border-radius:999px;cursor:pointer;font:500 12.5px inherit}
+  .seg button.on{background:#f8fafc;color:#0a0a0c}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="price">¥<span id="digits"></span><span class="unit">/ 月</span></div>
+  <div class="seg">
+    <button class="on" id="b1">按月付费</button>
+    <button id="b2">按年立省 20%</button>
+  </div>
+</div>
+<script>
+const digitsEl=document.getElementById('digits'), b1=document.getElementById('b1'), b2=document.getElementById('b2');
+const cols=[0,1,2].map(()=>{
+  const col=document.createElement('span'); col.className='col';
+  const reel=document.createElement('span'); reel.className='reel';
+  for(let d=0;d<=9;d++){const s=document.createElement('span'); s.textContent=d; reel.appendChild(s);}
+  col.appendChild(reel); digitsEl.appendChild(col); return reel;
+});
+let yearly=false;
+function setVal(n){
+  String(n).padStart(3,'0').split('').forEach((ch,i)=>{cols[i].style.transform=`translateY(${-Number(ch)*44}px)`;});
+  b1.classList.toggle('on',!yearly); b2.classList.toggle('on',yearly);
+}
+b1.onclick=()=>{yearly=false;setVal(249);};
+b2.onclick=()=>{yearly=true;setVal(199);};
+setVal(249);
+setInterval(()=>{yearly=!yearly; setVal(yearly?199:249);},2400);
+</script>
+</body>
+</html>

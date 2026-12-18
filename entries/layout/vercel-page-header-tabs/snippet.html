@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#fafafa;--surface:#fff;--text:#171717;--muted:#666;--border:#eaeaea;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Inter,sans-serif}
+  .head{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 24px 0}
+  .top{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto 14px}
+  .title{display:flex;align-items:center;gap:10px}
+  .title h1{margin:0;font-size:20px;letter-spacing:-.02em}
+  .pill{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+  .btn{height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:13px}
+  .btn.pri{background:#171717;color:#fff;border-color:#171717}
+  .tabs{display:flex;gap:4px;max-width:960px;margin:0 auto}
+  .tab{padding:9px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab:hover{color:var(--text)} .tab[aria-selected="true"]{color:var(--text);border-bottom-color:#171717;font-weight:500}
+  .body{max-width:960px;margin:24px auto;padding:0 24px}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="top">
+    <div class="title"><h1>ui-ux-library</h1><span class="pill">Production</span></div>
+    <div style="display:flex;gap:8px"><button class="btn">查看日志</button><button class="btn pri">立即发布</button></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="概览：当前线上版本稳定，最近 24h 无异常。">概览</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="部署记录：v1.4.2 · 2 分钟前 · 构建耗时 18s。">部署</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="环境变量：共配置 6 项生产密钥（已加密隐藏）。">环境变量</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="项目设置：域名、构建命令与 Webhook 规则。">设置</button>
+  </div>
+</header>
+<main class="body"><div class="panel" id="panel">概览：当前线上版本稳定，最近 24h 无异常。</div></main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], panel=document.getElementById('panel');
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected','false'));t.setAttribute('aria-selected','true');panel.textContent=t.dataset.p;});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#121212;--rail:#171717;--hover:#232323;--text:#ededed;--muted:#8c8c8c;--border:rgba(255,255,255,.08);--accent:#3ecf8e;}
+  *{box-sizing:border-box} body{margin:0;height:100vh;display:flex;background:var(--bg);color:var(--text);font:13px/1.45 Inter,-apple-system,sans-serif}
+  .rail{width:52px;background:var(--rail);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+  .rail button{width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;font-size:15px}
+  .rail button:hover,.rail button[aria-current="true"]{background:var(--hover);color:var(--text)}
+  .rail button[aria-current="true"]{box-shadow:inset 2px 0 0 var(--accent)}
+  .sub{width:206px;background:var(--rail);border-right:1px solid var(--border);padding:12px 10px;transition:width .16s ease}
+  .sub.collapsed{width:0;padding:0;overflow:hidden;border-right:0}
+  .sub h4{margin:4px 8px 10px;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .sub a{display:block;padding:6px 8px;border-radius:6px;color:#b4b4b4;text-decoration:none;margin-bottom:2px}
+  .sub a:hover,.sub a.active{background:var(--hover);color:#fff}
+  .canvas{flex:1;padding:20px 24px}
+  .toggle{border:1px solid var(--border);background:var(--rail);color:var(--text);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px}
+</style>
+</head>
+<body>
+  <nav class="rail" aria-label="主模块">
+    <button aria-current="true" title="数据表">▦</button>
+    <button title="身份认证">⌘</button>
+    <button title="日志监控">⚡</button>
+    <button title="项目设置">⚙</button>
+  </nav>
+  <aside class="sub" id="sub">
+    <h4>Database</h4>
+    <a href="#" class="active">表编辑器</a>
+    <a href="#">SQL 控制台</a>
+    <a href="#">索引与性能</a>
+    <a href="#">备份策略</a>
+  </aside>
+  <main class="canvas">
+    <button class="toggle" id="btn">折叠 / 展开二级栏</button>
+    <p style="color:var(--muted);margin-top:14px">双层侧边栏保持主画布专注，二级栏按需折叠。</p>
+  </main>
+<script>
+document.getElementById('btn').onclick=()=>document.getElementById('sub').classList.toggle('collapsed');
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--text:#09090b;--muted:#71717a;--border:#e4e4e7;--up:#16a34a;--down:#dc2626;}
+  *{box-sizing:border-box} body{margin:0;padding:24px;background:#fafafa;color:var(--text);font:13px/1.45 Inter,-apple-system,sans-serif}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .kpi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;transition:border-color .14s}
+  .kpi:hover{border-color:#a1a1aa}
+  .label{color:var(--muted);font-size:12.5px;font-weight:500}
+  .val{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+  .delta{font-size:12px;color:var(--muted)} .up{color:var(--up);font-weight:500} .down{color:var(--down);font-weight:500}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="kpi"><div class="label">本月净收入</div><div class="val">¥482,910</div><div class="delta"><span class="up">+14.2%</span> 较上月</div></div>
+  <div class="kpi"><div class="label">活跃工作区</div><div class="val">1,284</div><div class="delta"><span class="up">+6.8%</span> 较上月</div></div>
+  <div class="kpi"><div class="label">平均响应 P95</div><div class="val">118 ms</div><div class="delta"><span class="up">-22 ms</span> 性能提升</div></div>
+  <div class="kpi"><div class="label">工单超时率</div><div class="val">1.4%</div><div class="delta"><span class="down">+0.3%</span> 需关注</div></div>
+</div>
+</body>
+</html>

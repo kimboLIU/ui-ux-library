@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:28px;font:13.5px/1.45 Inter,-apple-system,sans-serif;color:#171717}
+  .btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;font-size:13px}
+  .toast{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:9px;background:#171717;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);transition:opacity .16s ease,transform .16s ease;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .undo{border:0;background:rgba(255,255,255,.12);color:#fff;padding:4px 9px;border-radius:5px;cursor:pointer;font-size:12px}
+  .undo:hover{background:rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+  <button class="btn" id="act">归档当前条目</button>
+  <span id="state" style="margin-left:10px;color:#666">状态：正常显示</span>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>已归档 1 条记录</span>
+    <button class="undo" id="undo">撤销</button>
+  </div>
+<script>
+const toast=document.getElementById('toast'), st=document.getElementById('state'); let timer;
+function show(){toast.classList.add('show'); clearTimeout(timer); timer=setTimeout(()=>toast.classList.remove('show'),3500);}
+document.getElementById('act').onclick=()=>{st.textContent='状态：已归档'; show();};
+document.getElementById('undo').onclick=()=>{st.textContent='状态：已撤销恢复'; toast.classList.remove('show');};
+toast.onmouseenter=()=>clearTimeout(timer);
+toast.onmouseleave=()=>{timer=setTimeout(()=>toast.classList.remove('show'),1800);};
+</script>
+</body>
+</html>

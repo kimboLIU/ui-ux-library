@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--text:#09090b;--muted:#52525b;--border:#e4e4e7;--danger:#dc2626;}
+  *{box-sizing:border-box} body{margin:0;padding:32px;font:13.5px/1.55 Inter,-apple-system,sans-serif;color:var(--text)}
+  .btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:500}
+  .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.16)}
+  dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+  dialog h3{margin:0 0 8px;font-size:16px} dialog p{margin:0 0 20px;color:var(--muted)}
+  .foot{display:flex;justify-content:flex-end;gap:8px}
+</style>
+</head>
+<body>
+  <button class="btn danger" id="open">删除工作区</button>
+  <dialog id="dlg" closedby="any" aria-labelledby="t">
+    <h3 id="t">永久删除「printer-atlas」？</h3>
+    <p>此操作不可撤销。该工作区下的全部配置、历史快照与 API 密钥将被立即清除。</p>
+    <div class="foot">
+      <button class="btn" id="cancel" autofocus>取消</button>
+      <button class="btn danger" id="confirm">永久删除</button>
+    </div>
+  </dialog>
+<script>
+const dlg=document.getElementById('dlg');
+document.getElementById('open').onclick=()=>dlg.showModal();
+document.getElementById('cancel').onclick=()=>dlg.close();
+document.getElementById('confirm').onclick=()=>{dlg.close();document.getElementById('open').textContent='已触发删除';};
+</script>
+</body>
+</html>

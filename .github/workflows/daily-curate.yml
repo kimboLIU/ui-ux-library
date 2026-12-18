@@ -1,0 +1,54 @@
+name: Daily UI/UX Cloud Curation
+
+on:
+  schedule:
+    # 14:00 UTC = 22:00 Asia/Shanghai (UTC+8) every day
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: '本次收录数量 (10-20)'
+        required: false
+        default: '12'
+      topic:
+        description: '今日聚焦主题（留空则 8 大分类均衡）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily UI/UX curation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CURATE_COUNT: ${{ inputs.count || '12' }}
+          CURATE_TOPIC: ${{ inputs.topic || '' }}
+        run: python scripts/daily_curate.py
+
+      - name: Commit and push curated entries
+        run: |
+          git config user.name "ui-ux-curator-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add entries catalog.json index.md daily
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+            git commit -m "chore(curate): daily UI/UX batch ${DATE}"
+            git push
+          fi

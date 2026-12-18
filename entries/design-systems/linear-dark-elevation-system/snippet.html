@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:22px;background:#090a0d;color:#f4f5f8;font:13px/1.5 Inter,-apple-system,sans-serif}
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .lvl{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+  .lvl small{display:block;font-family:ui-monospace,monospace;color:#9ca3af;font-size:11px;margin-top:4px}
+  .type{padding:14px 16px;border-radius:10px;background:#111318;border:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center}
+  .accent{padding:5px 12px;border-radius:7px;background:#5e6ad2;color:#fff;font-size:12px;font-weight:500}
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="lvl" style="background:#090a0d">L0 Canvas<small>#090a0d</small></div>
+    <div class="lvl" style="background:#111318">L1 Sidebar<small>#111318</small></div>
+    <div class="lvl" style="background:#181b23">L2 Surface<small>#181b23</small></div>
+    <div class="lvl" style="background:#222633">L3 Popover<small>#222633</small></div>
+  </div>
+  <div class="type">
+    <div>
+      <div style="font-size:18px;font-weight:600;letter-spacing:-.02em">Aa 清晰字阶与克制单点强调</div>
+      <div style="color:#9ca3af;font-size:12.5px">主文 #f4f5f8 · 次文 #9ca3af · 边框 white/8%</div>
+    </div>
+    <span class="accent">Primary Accent</span>
+  </div>
+</body>
+</html>

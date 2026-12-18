@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#fff;--side:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;--border:rgba(0,0,0,.09);--accent:#0071e3;}
+  *{box-sizing:border-box} body{margin:0;height:100vh;font:14px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text)}
+  .split{display:grid;grid-template-columns:250px minmax(0,1fr);height:100vh}
+  .list{background:var(--side);border-right:1px solid var(--border);padding:10px;overflow:auto}
+  .row{width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px}
+  .row:hover{background:rgba(0,0,0,.04)} .row[aria-current="true"]{background:var(--accent);color:#fff}
+  .row small{display:block;opacity:.72;font-size:12px}
+  .detail{padding:28px 32px;overflow:auto;max-width:680px}
+  .detail h2{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="split">
+  <div class="list" id="list">
+    <button class="row" aria-current="true" data-i="0"><strong>通用与外观</strong><small>主题、字体与紧凑度</small></button>
+    <button class="row" data-i="1"><strong>通知策略</strong><small>静默时段与渠道过滤</small></button>
+    <button class="row" data-i="2"><strong>键盘快捷键</strong><small>全局命令与冲突检测</small></button>
+  </div>
+  <section class="detail" id="detail"></section>
+</div>
+<script>
+const data=[
+  {t:'通用与外观',m:'最近修改：今天 10:15',b:'控制界面色彩模式、信息密度与侧边栏默认宽度。所有变更即时生效，无需点击保存。'},
+  {t:'通知策略',m:'最近修改：昨天 18:40',b:'仅在关键告警或 @提及 时推送桌面通知，低优先级日志默认折叠进每日汇总。'},
+  {t:'键盘快捷键',m:'最近修改：3 天前',b:'支持全局 ⌘K 命令面板与 G+字母 导航组合键，自动检测并提示按键冲突。'}
+];
+const rows=[...document.querySelectorAll('.row')], d=document.getElementById('detail');
+function show(i){
+  rows.forEach((r,idx)=>r.setAttribute('aria-current',String(idx===i)));
+  d.innerHTML=`<h2>${data[i].t}</h2><div class="meta">${data[i].m}</div><p>${data[i].b}</p>`;
+}
+rows.forEach(r=>r.onclick=()=>show(+r.dataset.i));
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#0b0c0e;--surface:#14151a;--elev:#1e2028;--text:#f4f5f8;--muted:#8a909e;--border:rgba(255,255,255,.09);--accent:#5e6ad2;}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:13.5px/1.45 Inter,-apple-system,sans-serif;padding:20px}
+  .cmd{width:min(540px,100%);background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+  .cmd-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .cmd-head input{flex:1;background:transparent;border:0;color:var(--text);font:14px inherit;outline:none}
+  .cmd-head input::placeholder{color:var(--muted)}
+  .group-label{padding:10px 14px 4px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .list{list-style:none;margin:0;padding:4px 6px 8px}
+  .item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;cursor:pointer;color:#d6d9e0}
+  .item[aria-selected="true"],.item:hover{background:var(--elev);color:#fff}
+  .kbd{font:11px ui-monospace,monospace;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 6px;background:rgba(255,255,255,.03)}
+  .foot{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="cmd" role="dialog" aria-label="Command Menu">
+  <div class="cmd-head">
+    <span style="color:var(--muted)">⌘</span>
+    <input id="q" placeholder="输入命令或搜索视图…" autofocus>
+    <span class="kbd">ESC</span>
+  </div>
+  <div class="group-label">快速操作</div>
+  <ul class="list" id="list">
+    <li class="item" aria-selected="true" data-k="新建任务 create issue"><span>新建任务</span><span class="kbd">C</span></li>
+    <li class="item" data-k="分配给我 assign me"><span>分配给我</span><span class="kbd">I</span></li>
+    <li class="item" data-k="切换深浅主题 toggle theme"><span>切换深浅主题</span><span class="kbd">⇧ T</span></li>
+    <li class="item" data-k="前往收件箱 inbox"><span>前往收件箱</span><span class="kbd">G I</span></li>
+  </ul>
+  <div class="foot"><span>↑↓ 选择 · Enter 执行</span><span id="status">4 条可用命令</span></div>
+</div>
+<script>
+const q=document.getElementById('q'), items=[...document.querySelectorAll('.item')], st=document.getElementById('status');
+let idx=0;
+function sync(){
+  const vis=items.filter(i=>!i.hidden);
+  idx=Math.max(0,Math.min(idx,vis.length-1));
+  vis.forEach((el,i)=>el.setAttribute('aria-selected',String(i===idx)));
+  st.textContent=vis.length?`${vis.length} 条可用命令`:'未找到匹配命令';
+}
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  items.forEach(i=>i.hidden=!(i.textContent+i.dataset.k).toLowerCase().includes(v));
+  idx=0; sync();
+});
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();idx++;sync();}
+  if(e.key==='ArrowUp'){e.preventDefault();idx--;sync();}
+  if(e.key==='Enter'){const cur=items.find(i=>!i.hidden&&i.getAttribute('aria-selected')==='true'); if(cur) st.textContent=`已执行：${cur.firstChild.textContent}`;}
+});
+</script>
+</body>
+</html>

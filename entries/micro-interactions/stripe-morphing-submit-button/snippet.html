@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#fff;font:14px/1.4 Inter,-apple-system,sans-serif}
+  .btn{position:relative;min-width:190px;height:44px;border:0;border-radius:10px;background:#635bff;color:#fff;font:600 14px inherit;cursor:pointer;overflow:hidden;box-shadow:0 8px 24px rgba(99,91,255,.38);transition:background .25s ease,transform .15s ease,box-shadow .25s ease}
+  .btn:hover{background:#726bff} .btn:active{transform:scale(.97)}
+  .btn.done{background:#16a34a;box-shadow:0 8px 24px rgba(22,163,74,.35)}
+  .layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+  .layer.hide-up{transform:translateY(-110%);opacity:0}
+  .layer.hide-down{transform:translateY(110%);opacity:0}
+  .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .hint{margin-top:14px;font-size:12px;color:#8b949e;text-align:center}
+</style>
+</head>
+<body>
+<div>
+  <button class="btn" id="b">
+    <span class="layer" id="l0">确认发布配置</span>
+    <span class="layer hide-down" id="l1"><span class="spin"></span>正在部署…</span>
+    <span class="layer hide-down" id="l2">✓ 发布成功</span>
+  </button>
+  <div class="hint">点击体验三态平滑变形（预览自动循环）</div>
+</div>
+<script>
+const b=document.getElementById('b'), l0=document.getElementById('l0'), l1=document.getElementById('l1'), l2=document.getElementById('l2');
+let busy=false;
+function setStage(s){
+  b.classList.toggle('done',s===2);
+  l0.className='layer'+(s>0?' hide-up':'');
+  l1.className='layer'+(s<1?' hide-down':s>1?' hide-up':'');
+  l2.className='layer'+(s<2?' hide-down':'');
+}
+function run(){
+  if(busy) return; busy=true;
+  setStage(1);
+  setTimeout(()=>setStage(2),1100);
+  setTimeout(()=>{setStage(0);busy=false;},2400);
+}
+b.onclick=run;
+setInterval(()=>{if(!busy) run();},3400);
+setTimeout(run,600);
+</script>
+</body>
+</html>

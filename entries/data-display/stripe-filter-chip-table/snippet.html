@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--text:#1a1f36;--muted:#697386;--border:#e3e8ee;--accent:#635bff;--soft:#f7f9fc;}
+  *{box-sizing:border-box} body{margin:0;padding:20px;font:13.5px/1.45 -apple-system,Inter,sans-serif;color:var(--text);background:#fff}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px dashed #cbd5e1;background:#fff;color:var(--muted);font-size:12.5px;cursor:pointer}
+  .chip.active{border-style:solid;border-color:rgba(99,91,255,.35);background:rgba(99,91,255,.07);color:var(--accent);font-weight:500}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.03em}
+  td{padding:11px 10px;border-bottom:1px solid var(--border)}
+  tr:hover td{background:var(--soft)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  .badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11.5px;font-weight:500}
+  .ok{background:#e3fcef;color:#006644} .fail{background:#ffebe6;color:#bf2600}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button class="chip" id="fOk">+ 状态：成功</button>
+    <button class="chip" id="fFail">+ 状态：失败</button>
+  </div>
+  <table>
+    <thead><tr><th>订单号</th><th>状态</th><th>客户</th><th class="num">金额 (CNY)</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+<script>
+const rows=[
+  {id:'ORD-9041',st:'ok',label:'成功',cust:'星辰制造',amt:'12,480.00'},
+  {id:'ORD-9040',st:'fail',label:'失败',cust:'远景物流',amt:'3,200.50'},
+  {id:'ORD-9039',st:'ok',label:'成功',cust:'华东精密',amt:'840.00'},
+  {id:'ORD-9038',st:'ok',label:'成功',cust:'蓝海科技',amt:'29,900.00'}
+];
+let filter=null;
+const tb=document.getElementById('tb'), bOk=document.getElementById('fOk'), bFail=document.getElementById('fFail');
+function render(){
+  const list=filter?rows.filter(r=>r.st===filter):rows;
+  tb.innerHTML=list.map(r=>`<tr><td style="font-family:ui-monospace,monospace">${r.id}</td><td><span class="badge ${r.st}">${r.label}</span></td><td>${r.cust}</td><td class="num">¥${r.amt}</td></tr>`).join('');
+  bOk.classList.toggle('active',filter==='ok'); bOk.textContent=filter==='ok'?'状态：成功 ×':'+ 状态：成功';
+  bFail.classList.toggle('active',filter==='fail'); bFail.textContent=filter==='fail'?'状态：失败 ×':'+ 状态：失败';
+}
+bOk.onclick=()=>{filter=filter==='ok'?null:'ok';render();};
+bFail.onclick=()=>{filter=filter==='fail'?null:'fail';render();};
+render();
+</script>
+</body>
+</html>
