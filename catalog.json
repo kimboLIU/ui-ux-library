@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "dailyTarget": "10-20",
   "categories": [
     {
@@ -45,6 +45,13 @@
   ],
   "dailyLogs": [
     {
+      "date": "2026-12-19",
+      "count": 10,
+      "rejectedCount": 6,
+      "summary": "针对当前库内最薄弱的 4 个分类（navigation、data-display、feedback-states、design-systems）进行了均衡定向补齐，共新增 4 条兼具实战落地与高质感体验的设计条目。 针对当前库内最薄弱的分类（navigation、layout、data-display、forms-inputs、feedback-states、design-systems 各 3 条），本批次精准收录 4 条高水准条目，涵盖导航、动效组件、微交互和数据展示，确保严格不重复且高质可复用。",
+      "logPath": "daily/2026-12-19.md"
+    },
+    {
       "date": "2026-12-18",
       "count": 24,
       "rejectedCount": 4,
@@ -53,6 +60,637 @@
     }
   ],
   "entries": [
+    {
+      "id": "layout/stripe-split-settings-layout",
+      "title": "Stripe 设置页双栏主从布局 (Stripe Split Settings Layout)",
+      "sourceProduct": "Stripe Dashboard",
+      "sourceUrl": "https://dashboard.stripe.com/settings",
+      "category": "layout",
+      "tags": [
+        "Layout",
+        "Settings",
+        "Split-View",
+        "Form-Page"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "左侧长列表导航与右侧滚动表单区域联动，确保超长配置项下的绝对结构清晰度。",
+      "bestFor": "复杂账号设置、系统偏好配置、多标签表单页",
+      "avoidWhen": "单屏即达的极简登录或注册向导",
+      "antiPatterns": [
+        "所有设置项堆在同一个无滚动边界的超长单页里",
+        "使用多层无意义的折叠卡片导致层级崩溃"
+      ],
+      "screenshot": null,
+      "specPath": "entries/layout/stripe-split-settings-layout/spec.md",
+      "tokensPath": "entries/layout/stripe-split-settings-layout/tokens.json",
+      "snippetPath": "entries/layout/stripe-split-settings-layout/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Stripe",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#f6f8fa",
+          "bgSurface": "#ffffff",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#0a2540",
+          "textSecondary": "#425466",
+          "textMuted": "#8898aa",
+          "borderSubtle": "#e3e8ee",
+          "borderStrong": "#cbd5e1",
+          "accent": "#635bff",
+          "accentHover": "#5851ea",
+          "danger": "#df1b41"
+        },
+        "typography": {
+          "fontSans": "Inter, system-ui, sans-serif",
+          "fontMono": "SFMono-Regular, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "32px",
+          "cardPadding": "24px",
+          "elementGap": "12px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "16px"
+        },
+        "shadow": {
+          "subtle": "0 1px 3px rgba(50,50,93,0.15)",
+          "popover": "0 13px 27px rgba(50,50,93,0.25)"
+        }
+      }
+    },
+    {
+      "id": "layout/vercel-dashboard-grid-sidebar",
+      "title": "Vercel 响应式仪表盘与工作台侧边栏布局 (Vercel Dashboard Grid Sidebar)",
+      "sourceProduct": "Vercel",
+      "sourceUrl": "https://vercel.com/dashboard",
+      "category": "layout",
+      "tags": [
+        "Layout",
+        "Dashboard",
+        "Sidebar",
+        "Responsive"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "采用双轨制折叠侧边栏与高密度主内容区流体网格，兼顾宏观导航与微观数据监控。",
+      "bestFor": "SaaS 控制台、开发者工具、复杂多租户管理后台",
+      "avoidWhen": "面向 C 端消费者的轻量化单页、展示型官网",
+      "antiPatterns": [
+        "使用过宽的固定侧边栏导致小屏幕内容区挤压",
+        "在主工作台套用多层重叠阴影卡片"
+      ],
+      "screenshot": null,
+      "specPath": "entries/layout/vercel-dashboard-grid-sidebar/spec.md",
+      "tokensPath": "entries/layout/vercel-dashboard-grid-sidebar/tokens.json",
+      "snippetPath": "entries/layout/vercel-dashboard-grid-sidebar/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0a0a0a",
+          "bgSurface": "#111111",
+          "bgElevated": "#1a1a1a",
+          "textPrimary": "#ededed",
+          "textSecondary": "#888888",
+          "textMuted": "#666666",
+          "borderSubtle": "rgba(255, 255, 255, 0.08)",
+          "borderStrong": "rgba(255, 255, 255, 0.16)",
+          "accent": "#ffffff",
+          "accentHover": "#cccccc",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Geist, -apple-system, sans-serif",
+          "fontMono": "Geist Mono, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "24px",
+          "cardPadding": "20px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 0 0 1px rgba(255,255,255,0.08)",
+          "popover": "0 16px 32px rgba(0,0,0,0.8)"
+        }
+      }
+    },
+    {
+      "id": "data-display/supabase-metric-status-badge",
+      "title": "Supabase 运行状态与指标监控胶囊 (Supabase Project Health Badge)",
+      "sourceProduct": "Supabase",
+      "sourceUrl": "https://supabase.com/dashboard",
+      "category": "data-display",
+      "tags": [
+        "数据展示",
+        "状态徽章",
+        "监控看板",
+        "Supabase"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "采用微型呼吸灯脉冲圆点配合渐变边框，实时直观展示服务健康状态，兼具高信息密度与精致感。",
+      "bestFor": "云服务控制台、API 健康监控面板、DevOps 状态页",
+      "avoidWhen": "纯静态文档或无状态标记的常规文本列表",
+      "antiPatterns": [
+        "仅使用纯文字说明而无任何视觉颜色区分",
+        "呼吸灯动画频率过快导致用户产生焦虑感"
+      ],
+      "screenshot": null,
+      "specPath": "entries/data-display/supabase-metric-status-badge/spec.md",
+      "tokensPath": "entries/data-display/supabase-metric-status-badge/tokens.json",
+      "snippetPath": "entries/data-display/supabase-metric-status-badge/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Supabase",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#121212",
+          "bgSurface": "#1a1a1a",
+          "bgElevated": "#222222",
+          "textPrimary": "#ededed",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255, 255, 255, 0.08)",
+          "borderStrong": "rgba(255, 255, 255, 0.16)",
+          "accent": "#3ecf8e",
+          "accentHover": "#34b27b",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "12px",
+          "elementGap": "6px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "9999px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 1px 2px rgba(0,0,0,0.2)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "micro-interactions/vercel-command-copy-button",
+      "title": "Vercel 一键复制带勾选形变按钮 (Vercel Animated Copy Button)",
+      "sourceProduct": "Vercel",
+      "sourceUrl": "https://vercel.com/docs",
+      "category": "micro-interactions",
+      "tags": [
+        "微交互",
+        "复制按钮",
+        "状态变形",
+        "Vercel"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "点击后文本从 'Copy' 平滑淡出并形变为带绿色勾选图标的 'Copied!'，全过程无抖动且在 2 秒后自动回弹复位。",
+      "bestFor": "代码块一键复制、API Key 获取、分享链接复制",
+      "avoidWhen": "需要连续多次高频触发且无需反馈的批量操作按钮",
+      "antiPatterns": [
+        "点击后没有任何状态变化仅靠页面顶部 Toast 提示",
+        "切换文字时未固定容器宽度导致整个卡片布局发生横向位移"
+      ],
+      "screenshot": null,
+      "specPath": "entries/micro-interactions/vercel-command-copy-button/spec.md",
+      "tokensPath": "entries/micro-interactions/vercel-command-copy-button/tokens.json",
+      "snippetPath": "entries/micro-interactions/vercel-command-copy-button/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#000000",
+          "bgSurface": "#111111",
+          "bgElevated": "#1a1a1a",
+          "textPrimary": "#ededed",
+          "textSecondary": "#888888",
+          "textMuted": "#666666",
+          "borderSubtle": "#333333",
+          "borderStrong": "#555555",
+          "accent": "#ffffff",
+          "accentHover": "#ffffff",
+          "danger": "#e5484d"
+        },
+        "typography": {
+          "fontSans": "Geist, -apple-system, sans-serif",
+          "fontMono": "Geist Mono, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "8px",
+          "elementGap": "6px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "10px"
+        },
+        "shadow": {
+          "subtle": "0 2px 6px rgba(0,0,0,0.4)",
+          "popover": "none"
+        }
+      }
+    },
+    {
+      "id": "motion-components/framer-spring-floating-dock",
+      "title": "弹性物理缩放悬浮 Dock 栏 (Framer Motion Spring Dock)",
+      "sourceProduct": "Motion (Framer Motion)",
+      "sourceUrl": "https://motion.dev/examples/macos-dock",
+      "category": "motion-components",
+      "tags": [
+        "动效组件",
+        "弹性动画",
+        "物理引擎",
+        "Dock"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "基于纯净 CSS 变量与动态缓动实现的放大镜式弹性 Dock 悬停动效，光标靠近时图标按高斯分布平滑放大。",
+      "bestFor": "macOS 风格应用启动栏、AI 快捷工具集、创意工作台导航",
+      "avoidWhen": "高密度信息管理后台、移动端触摸屏窄屏布局",
+      "antiPatterns": [
+        "放大倍数过大导致相邻图标剧烈跳动失去控制",
+        "未使用硬件加速导致滚动或悬停时出现高频掉帧卡顿"
+      ],
+      "screenshot": null,
+      "specPath": "entries/motion-components/framer-spring-floating-dock/spec.md",
+      "tokensPath": "entries/motion-components/framer-spring-floating-dock/tokens.json",
+      "snippetPath": "entries/motion-components/framer-spring-floating-dock/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Motion",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#09090b",
+          "bgSurface": "rgba(24, 24, 27, 0.75)",
+          "bgElevated": "rgba(39, 39, 42, 0.9)",
+          "textPrimary": "#f4f4f5",
+          "textSecondary": "#a1a1aa",
+          "textMuted": "#71717a",
+          "borderSubtle": "rgba(255, 255, 255, 0.1)",
+          "borderStrong": "rgba(255, 255, 255, 0.2)",
+          "accent": "#3b82f6",
+          "accentHover": "#60a5fa",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "system-ui, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "24px",
+          "cardPadding": "8px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "8px",
+          "md": "16px",
+          "lg": "24px"
+        },
+        "shadow": {
+          "subtle": "0 10px 25px -5px rgba(0, 0, 0, 0.3)",
+          "popover": "0 20px 40px -15px rgba(0, 0, 0, 0.5)"
+        }
+      }
+    },
+    {
+      "id": "navigation/stripe-breadcrumb-navigation",
+      "title": "Stripe 深度面包屑与文档路径切换 (Stripe Docs Breadcrumb Navigation)",
+      "sourceProduct": "Stripe",
+      "sourceUrl": "https://stripe.com/docs",
+      "category": "navigation",
+      "tags": [
+        "导航",
+        "面包屑",
+        "Stripe",
+        "信息架构"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "采用内联极简带状路径切换，支持点击最后一个节点展开上下文子分类浮窗，大幅提升深层文档的穿梭效率。",
+      "bestFor": "多层级开发者文档、SaaS 设置向导与复杂后台页面层级跳转",
+      "avoidWhen": "扁平化结构或单层级简单列表页面",
+      "antiPatterns": [
+        "面包屑层级过深导致文本被粗暴截断且无 tooltip",
+        "使用过大的彩色图标替代标准文字路径",
+        "悬停未提供任何视觉反馈导致用户误以为不可点击"
+      ],
+      "screenshot": null,
+      "specPath": "entries/navigation/stripe-breadcrumb-navigation/spec.md",
+      "tokensPath": "entries/navigation/stripe-breadcrumb-navigation/tokens.json",
+      "snippetPath": "entries/navigation/stripe-breadcrumb-navigation/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Stripe",
+          "theme": "light"
+        },
+        "colors": {
+          "bgCanvas": "#ffffff",
+          "bgSurface": "#fcfdff",
+          "bgElevated": "#ffffff",
+          "textPrimary": "#0a2540",
+          "textSecondary": "#425466",
+          "textMuted": "#8898aa",
+          "borderSubtle": "#e3e8ee",
+          "borderStrong": "#cbd5e1",
+          "accent": "#635bff",
+          "accentHover": "#5851ea",
+          "danger": "#df1b41"
+        },
+        "typography": {
+          "fontSans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "12px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "4px",
+          "md": "6px",
+          "lg": "8px"
+        },
+        "shadow": {
+          "subtle": "0 1px 3px rgba(50, 50, 93, 0.15)",
+          "popover": "0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3)"
+        }
+      }
+    },
+    {
+      "id": "design-systems/linear-dark-surface-elevation",
+      "title": "Linear 暗色多层表面阶梯高光体系 (Linear Dark Surface Elevation System)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app",
+      "category": "design-systems",
+      "tags": [
+        "设计系统",
+        "暗色模式",
+        "色彩体系",
+        "表面层级"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "彻底抛弃粗重阴影在暗黑模式下的失效问题，转而依靠极其克制的背景色阶递进（Surface -> Elevated -> Overlay）与 1px 微妙边框营造通透悬浮感。",
+      "bestFor": "追求极致现代感、科技感与沉浸式体验的 SaaS 产品的暗色模式底座构建。",
+      "avoidWhen": "需要强烈拟物化物理阴影或传统白底高对比设计的强光环境应用。",
+      "antiPatterns": [
+        "在暗黑模式下使用纯黑背景叠加纯黑阴影导致完全融为一体",
+        "无节制使用亮色投影导致暗夜模式显得廉价和杂乱"
+      ],
+      "screenshot": null,
+      "specPath": "entries/design-systems/linear-dark-surface-elevation/spec.md",
+      "tokensPath": "entries/design-systems/linear-dark-surface-elevation/tokens.json",
+      "snippetPath": "entries/design-systems/linear-dark-surface-elevation/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0f1117",
+          "bgSurface": "#161922",
+          "bgElevated": "#1e2230",
+          "textPrimary": "#f3f4f6",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255,255,255,0.06)",
+          "borderStrong": "rgba(255,255,255,0.12)",
+          "accent": "#5e6ad2",
+          "accentHover": "#6875f5",
+          "danger": "#f87171"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "16px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "0 2px 4px rgba(0,0,0,0.2)",
+          "popover": "0 12px 32px rgba(0,0,0,0.5)"
+        }
+      }
+    },
+    {
+      "id": "feedback-states/vercel-destructive-action-modal",
+      "title": "Vercel 危险操作确认弹窗 (Vercel Destructive Action Modal)",
+      "sourceProduct": "Vercel",
+      "sourceUrl": "https://vercel.com",
+      "category": "feedback-states",
+      "tags": [
+        "反馈状态",
+        "弹窗",
+        "危险确认",
+        "防呆设计"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "通过要求用户完整手动键入目标资源名称来防止误操作，结合警示红视觉层级与键盘 Escape 键安全退出。",
+      "bestFor": "删除项目、注销账号、清空核心数据库等不可逆危险操作。",
+      "avoidWhen": "常规的、可随时撤销的非破坏性操作（如取消订阅、关闭普通弹窗）。",
+      "antiPatterns": [
+        "仅弹出一个简单的‘确定要删除吗’原生 JS confirm 弹窗",
+        "危险操作按钮颜色与普通确认按钮完全一致"
+      ],
+      "screenshot": null,
+      "specPath": "entries/feedback-states/vercel-destructive-action-modal/spec.md",
+      "tokensPath": "entries/feedback-states/vercel-destructive-action-modal/tokens.json",
+      "snippetPath": "entries/feedback-states/vercel-destructive-action-modal/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Vercel",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#000000",
+          "bgSurface": "#111111",
+          "bgElevated": "#1a1a1a",
+          "textPrimary": "#ededed",
+          "textSecondary": "#888888",
+          "textMuted": "#666666",
+          "borderSubtle": "#333333",
+          "borderStrong": "#555555",
+          "accent": "#ededed",
+          "accentHover": "#ffffff",
+          "danger": "#e11d48"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "16px",
+          "cardPadding": "24px",
+          "elementGap": "12px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 25px 50px -12px rgba(0, 0, 0, 0.7)"
+        }
+      }
+    },
+    {
+      "id": "data-display/linear-issue-timeline-activity",
+      "title": "Linear 动态工单时间线足迹 (Linear Issue Timeline Activity)",
+      "sourceProduct": "Linear",
+      "sourceUrl": "https://linear.app",
+      "category": "data-display",
+      "tags": [
+        "数据展示",
+        "时间线",
+        "日志",
+        "审计追踪"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "通过极简的纵向垂直时间轴串联状态变更、评论与关联提交，保持高密度的同时具备极佳的可读性。",
+      "bestFor": "项目管理、工单系统、审计日志或版本历史记录追踪。",
+      "avoidWhen": "需要网格化横向对比或非时间序列的数据展示。",
+      "antiPatterns": [
+        "使用粗重无美感的原生边框绘制时间轴",
+        "时间线各节点缺乏区分度导致用户无法快速定位关键状态"
+      ],
+      "screenshot": null,
+      "specPath": "entries/data-display/linear-issue-timeline-activity/spec.md",
+      "tokensPath": "entries/data-display/linear-issue-timeline-activity/tokens.json",
+      "snippetPath": "entries/data-display/linear-issue-timeline-activity/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Linear",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#0f1117",
+          "bgSurface": "#161922",
+          "bgElevated": "#1e2230",
+          "textPrimary": "#f3f4f6",
+          "textSecondary": "#9ca3af",
+          "textMuted": "#6b7280",
+          "borderSubtle": "rgba(255,255,255,0.06)",
+          "borderStrong": "rgba(255,255,255,0.12)",
+          "accent": "#5e6ad2",
+          "accentHover": "#6875f5",
+          "danger": "#f87171"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "20px",
+          "cardPadding": "12px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "4px",
+          "md": "6px",
+          "lg": "8px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 4px 12px rgba(0,0,0,0.3)"
+        }
+      }
+    },
+    {
+      "id": "navigation/supabase-project-switcher-dropdown",
+      "title": "Supabase 项目切换与组织导航 (Supabase Project Switcher Dropdown)",
+      "sourceProduct": "Supabase",
+      "sourceUrl": "https://supabase.com/dashboard",
+      "category": "navigation",
+      "tags": [
+        "导航",
+        "项目切换",
+        "B端控制台",
+        "键盘快捷键"
+      ],
+      "collectedAt": "2026-12-19",
+      "highlight": "通过清晰的组织-项目层级结构、搜索即时过滤与轻量键盘快捷键（⌘K），解决了多组织多项目切换的高效痛点。",
+      "bestFor": "多租户、多项目或多工作区切换的 B 端控制台顶部导航。",
+      "avoidWhen": "单租户、无层级扁平结构的小型管理后台。",
+      "antiPatterns": [
+        "把所有项目平铺在无搜索的巨型下拉菜单中",
+        "切换项目时无任何视觉过渡和加载反馈"
+      ],
+      "screenshot": null,
+      "specPath": "entries/navigation/supabase-project-switcher-dropdown/spec.md",
+      "tokensPath": "entries/navigation/supabase-project-switcher-dropdown/tokens.json",
+      "snippetPath": "entries/navigation/supabase-project-switcher-dropdown/snippet.html",
+      "tokens": {
+        "meta": {
+          "source": "Supabase",
+          "theme": "dark"
+        },
+        "colors": {
+          "bgCanvas": "#1c1c1e",
+          "bgSurface": "#111113",
+          "bgElevated": "#27272a",
+          "textPrimary": "#ededef",
+          "textSecondary": "#a1a1aa",
+          "textMuted": "#71717a",
+          "borderSubtle": "rgba(255,255,255,0.08)",
+          "borderStrong": "rgba(255,255,255,0.16)",
+          "accent": "#3ecf8e",
+          "accentHover": "#34b27b",
+          "danger": "#ef4444"
+        },
+        "typography": {
+          "fontSans": "Inter, -apple-system, sans-serif",
+          "fontMono": "ui-monospace, monospace"
+        },
+        "spacing": {
+          "unit": "4px",
+          "sectionGap": "12px",
+          "cardPadding": "12px",
+          "elementGap": "8px"
+        },
+        "radius": {
+          "sm": "6px",
+          "md": "8px",
+          "lg": "12px"
+        },
+        "shadow": {
+          "subtle": "none",
+          "popover": "0 10px 25px -5px rgba(0, 0, 0, 0.5)"
+        }
+      }
+    },
     {
       "id": "motion-components/apple-floating-glass-dock",
       "title": "毛玻璃浮动胶囊导航栏 (Floating Glass Capsule Bar)",
